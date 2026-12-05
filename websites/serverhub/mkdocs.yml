@@ -211,6 +211,7 @@ nav:
           - Navigating Next Gen Hardware Shifts: analysis/market/navigating_next_gen_hardware_shifts.md
           - Next Gen High Bandwidth Architecture: analysis/market/next_gen_high_bandwidth_architecture.md
           - Engineering Ultimate Workstation Hardware: analysis/market/engineering_ultimate_workstation_hardware.md
+          - Demystifying Next-Gen Desktop Hardware: analysis/market/demystifying_next_gen_desktop_hardware.md
       - Benchmarks & Performance:
           - Decoding High Performance Silicon Metrics: analysis/benchmarks/decoding_high_performance_silicon_metrics.md
           - Scaling Heterogeneous Compute Interconnects: analysis/benchmarks/scaling_heterogeneous_compute_interconnects.md
@@ -218,6 +219,7 @@ nav:
           - Next Gen Compute Performance Metrics: analysis/benchmarks/next_gen_compute_performance_metrics.md
           - Benchmarking Next Generation Silicon Throughput: analysis/benchmarks/benchmarking_next_generation_silicon_throughput.md
           - CPU GPU Synergy Benchmarking: analysis/benchmarks/cpu_gpu_synergy_benchmarking.md
+          - Modern Silicon Scaling Factors: analysis/benchmarks/modern_silicon_scaling_factors.md
   - Infrastructure & DIY:
       - Homelab & Server Projects:
           - Building a Next-Gen Homelab Deep Dive into High-Performance Architectures and Component Selection: infrastructure/homelab/building_a_next_gen_homelab_deep_dive_into_high_performance_architectures_and_component_selection.md
@@ -233,6 +235,7 @@ nav:
           - CXL 3.0 Fabric Implementation Guide: infrastructure/homelab/cxl_30_fabric_implementation_guide.md
           - Cooling Zen 5 Blackwell Clusters: infrastructure/homelab/cooling_zen_5_blackwell_clusters.md
           - Future-Proof Homelab Server Builds: infrastructure/homelab/future_proof_homelab_server_builds.md
+          - Enterprise Homelab Hardware Evolution: infrastructure/homelab/enterprise_homelab_hardware_evolution.md
       - Smart Home Hardware:
           - Smart Home Edge AI Unleashed: infrastructure/smart_home/smart_home_edge_ai_unleashed.md
 
