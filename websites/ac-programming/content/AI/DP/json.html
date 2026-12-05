@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>JSON</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="How to preprocess json for machine learning?" name="description">
+<meta content="alexis carbillet, carbillet, supervised machine learning, artificial intelligence, python, json" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="JSON" property="og:title">
+<meta content="How to preprocess json for machine learning?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/AI/DP/json.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">JSON</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#blog">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">JSON</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>A JSON (JavaScript Object Notation) file is a lightweight data interchange format used for storing and exchanging data between a server and a client, or between different parts of an application. JSON files are easy for humans to read and write and easy for machines to parse and generate. The main features of a JSON file include:</p>
+<ul>
+<li><b>Data Structure</b>: JSON files primarily consist of key-value pairs. Each key is a string enclosed in double quotation marks, followed by a colon, and then a corresponding value. The value can be a string, number, object, array, boolean, or null.</li>
+<pre><code>{
+    "name": "John Doe",
+    "age": 30,
+    "isStudent": false,
+    "hobbies": ["reading", "painting"],
+    "address": {
+        "street": "123 Main St",
+        "city": "Anytown",
+        "zipcode": "12345"
+    }
+}</code></pre>
+<li><b>Nested Structures</b>: JSON allows nesting of objects and arrays within each other to create complex data structures. In the example above, the "address" field is an object containing its own key-value pairs.</li>
+<li><b>Arrays</b>: JSON supports arrays, which are ordered lists of values enclosed in square brackets. Arrays can contain values of different data types, including other arrays and objects.</li>
+<pre><code>"scores": [85, 92, 78, 95]</code></pre>
+<li><b>Data Types</b>: JSON supports various data types, including:</li>
+<ul>
+<li>Strings: Enclosed in double quotation marks.</li>
+<li>Numbers: Integer or floating-point values.</li>
+<li>Booleans: "true" or "false".</li>
+<li>Null: Represented by "null".</li>
+<li>Objects: Enclosed in curly braces and consist of key-value pairs.</li>
+<li>Arrays: Ordered lists of values enclosed in square brackets.</li>
+</ul>
+<li><b>Readability</b>: JSON is human-readable and easy to understand, making it useful for configuration files, data storage, and API responses.</li>
+<li><b>Interoperability</b>: JSON is supported by a wide range of programming languages, making it a common choice for data exchange between different systems.</li>
+<li><b>Lightweight</b>: JSON is a lightweight format that doesn't include excessive metadata, making it efficient for data transfer.</li>
+<li><b>No Functions or Code</b>: JSON is a data format, not a programming language. It doesn't support functions, executable code, or comments (though some JSON parsers may allow comments as an extension).</li>
+<li><b>Unicode Support</b>: JSON supports Unicode characters, allowing it to represent text in various languages and character sets.</li>
+<li><b>No Circular References</b>: JSON does not support circular references in its data structures, which can be a limitation in some cases.</li>
+<li><b>Easy to Parse</b>: JSON can be easily parsed and generated using standard libraries in most programming languages.</li>
+</ul>
+<p>Overall, JSON is a versatile and widely used data format due to its simplicity, readability, and compatibility with a wide range of programming languages and applications. It is commonly used for configuration files, web APIs, and data storage.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Preprocessing data from a JSON file for training a machine learning algorithm in Python typically involves several steps, depending on the nature of your data and the specific requirements of your machine learning task. Below are the general steps you can follow:</p>
+<ul>
+<li><b>Load Data</b>: Load the data from the JSON file into a Python data structure. You can use the `json` module in Python to parse the JSON file into a dictionary or list, depending on the structure of your data.</li>
+<pre><code>import json
+
+with open('data.json', 'r') as json_file:
+    data = json.load(json_file)</code></pre>
+<li><b>Data Cleaning</b> (if needed): Inspect the data for missing values, outliers, or any inconsistencies. Depending on your dataset, you may need to perform data cleaning operations like imputing missing values or removing outliers.</li>
+<li><b>Feature Extraction</b>: Extract relevant features from the JSON data. Feature extraction depends on the type of data you have. If your JSON data represents structured information, you may need to flatten it into a tabular format or perform feature engineering to create meaningful input features for your machine learning model.</li>
+<li><b>Data Transformation</b>: Convert categorical variables to numerical representations using techniques like one-hot encoding or label encoding. Normalize or standardize numerical features if needed.</li>
+<li><b>Data Splitting</b>: Split your preprocessed data into training, validation, and test sets. The training set is used to train your machine learning model, the validation set is used for hyperparameter tuning and model selection, and the test set is used to evaluate the model's performance.</li>
+<li><b>Feature Scaling</b>: Apply feature scaling if your algorithm is sensitive to the scale of the features. Common scaling methods include Min-Max scaling or Standardization (mean normalization).</li>
+<li><b>Data Augmentation</b> (if applicable): For certain types of data, like images or text, you may perform data augmentation to increase the size of your training dataset and improve model generalization. Data augmentation techniques can include random cropping, rotation, or adding noise.</li>
+<li><b>Save Preprocessed Data</b> (optional): If you plan to reuse the preprocessed data or want to share it with others, you can save it in a suitable format, such as NumPy arrays or CSV files.</li>
+<li><b>Model Training</b>: Train your machine learning model using the preprocessed data.</li>
+<li><b>Model Evaluation</b>: Evaluate the model's performance using the test set and appropriate evaluation metrics (e.g., accuracy, precision, recall, F1-score, etc.).</li>
+<li><b>Hyperparameter Tuning</b> (optional): Fine-tune your model's hyperparameters using the validation set to optimize its performance.</li>
+<li><b>Model Deployment</b> (if applicable): Once you have a trained and validated model, you can deploy it for inference on new data.</li>
+</ul>
+<p>The specific preprocessing steps and techniques will vary depending on your dataset and the type of machine learning algorithm you are using. It's important to tailor your preprocessing steps to the characteristics and requirements of your data and model.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

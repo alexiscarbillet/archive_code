@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Ridgeline charts</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What are ridgeline charts? How to implement them in python?" name="description">
+<meta content="alexis carbillet, carbillet, data visualization, python, Ridgeline" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What are ridgeline charts?" property="og:title">
+<meta content="What are ridgeline charts? How to implement them in python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Viz/Distribution/ridgeline.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#advanced">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Ridgeline charts</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Ridgeline charts, also known as joyplots or density plots, are a type of data visualization that allows you to display the distribution of a numeric variable across multiple categories. They are useful when you want to compare the distribution of data among different groups or time periods.</p>
+<p>The main feature of a ridgeline chart is that it stacks multiple density plots vertically, one above the other. Each density plot represents the distribution of the numeric variable for a specific category or group. The plots are aligned along a common horizontal axis, making it easy to compare the shape, spread, and central tendency of the data across different categories.</p>
+<p>Ridgeline charts are particularly effective for visualizing how the distribution of a variable changes over time or across different subgroups. By combining multiple density plots in a compact layout, they can reveal patterns and insights that might be challenging to see in other types of graphs.</p>
+<p>The name "ridgeline" comes from the ridges formed by the overlapping density plots, creating a distinctive mountain-like appearance. The width and height of the ridges represent the density of data points in that region, with higher density areas appearing wider and more prominent.</p>
+<p>Ridgeline charts are not as widely used as other types of graphs like bar charts or scatter plots, but they can be a powerful tool for understanding the distributional characteristics of data when dealing with multiple categories or groups.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code><p>
+        import numpy as np
+        import pandas as pd
+        import seaborn as sns
+        import matplotlib.pyplot as plt
+        
+        # Create example data
+        categories = ['A', 'B', 'C', 'D']
+        data = {
+            'A': np.random.normal(0, 1, 100),
+            'B': np.random.normal(1, 1, 100),
+            'C': np.random.normal(2, 1, 100),
+            'D': np.random.normal(3, 1, 100)
+        }
+        
+        # Create a list of dataframes for each category
+        dfs = [pd.DataFrame({category: data[category]}) for category in categories]
+        
+        # Combine the dataframes into a single dataframe
+        combined_df = pd.concat(dfs, ignore_index=True)
+        
+        # Set up the plot
+        plt.figure(figsize=(10, 6))
+        
+        # Create the ridgeline plot
+        sns.histplot(data=combined_df, multiple="stack", shrink=0.8, kde=True)
+        
+        # Customize the plot
+        plt.title('Ridgeline Chart')
+        plt.xlabel('Value')
+        plt.ylabel('Density')
+        plt.legend(title='Category')
+        
+        # Show the plot
+        plt.show()
+			</p></code></pre>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<img alt="Ridgeline charts result" class="center" src="../../../img/vis/ridge.png">
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

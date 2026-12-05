@@ -1,0 +1,249 @@
+site_name: AC-Electricity
+site_url: https://electricity.alexis-carbillet.com/
+
+nav:
+  - Home: index.md
+  - Fundamentals:
+      - History of electricity: history.md
+      - Physical signals:
+          - Quasistatic: physical_signals/quasistatic.md
+          - 1st order: physical_signals/1st_order.md
+          - Damped oscillators: physical_signals/damped_oscillators.md
+          - Linear filtering: physical_signals/linear_filtering.md
+      - Electronic principles:
+          - Digital electronics: electronic/digital_electronics.md
+          - Feedback: electronic/feedback.md
+          - Linear system: electronic/linear_system.md
+          - Modulation & Demodulation: electronic/modulation-demodulation.md
+          - Oscillators: electronic/oscillators.md
+  - Components:
+      - Passive components:
+          - Capacitors:
+              - Ceramic: capacitors/ceramic.md
+              - Electrolytic: capacitors/electrolytic.md
+              - Film: capacitors/film.md
+              - Glass: capacitors/glass.md
+              - Mica: capacitors/mica.md
+              - Paper: capacitors/paper.md
+              - Polymer: capacitors/polymer.md
+              - Supercapacitors: capacitors/supercapacitors.md
+              - Tantalum: capacitors/tantalum.md
+              - Variable: capacitors/variable.md
+          - Inductors:
+              - Air core: inductors/air_core.md
+              - Coupled: inductors/coupled.md
+              - Ferrite core: inductors/ferrite_core.md
+              - Iron core: inductors/iron_core.md
+              - Molded: inductors/molded.md
+              - Multilayer chip: inductors/multilayer_chip.md
+              - RF coil: inductors/rf_coil.md
+              - Shielded: inductors/shielded.md
+              - Toroidal: inductors/toroidal.md
+              - Variable: inductors/variable.md
+          - Resistors:
+              - Carbon composition: resistors/carbon_composition.md
+              - Fixed: resistors/fixed.md
+              - Fusible: resistors/fusible.md
+              - Hybrid: resistors/hybrid.md
+              - Metal film: resistors/metal_film.md
+              - Photoresistor: resistors/photoresistor.md
+              - Thermistor: resistors/thermistor.md
+              - Variable: resistors/variable.md
+              - Varistor: resistors/varistor.md
+              - Wirewound: resistors/wirewound.md
+      - Active components:
+          - Diodes:
+              - Avalanche: diodes/avalanche.md
+              - Gold-doped: diodes/gold-doped.md
+              - Gunn: diodes/gunn.md
+              - Photodiode: diodes/photodiode.md
+              - PIN: diodes/pin.md
+              - Rectifier: diodes/rectifier.md
+              - Schottky: diodes/schottky.md
+              - Step recovery: diodes/step-recovery.md
+              - Tunnel: diodes/tunnel.md
+              - Varactor: diodes/varactor.md
+              - Zener: diodes/zener.md
+          - Semi-conductors:
+              - Cadmium Telluride: semi_conductors/cadmium.md
+              - Gallium Arsenide: semi_conductors/galium_arsenide.md
+              - Gallium Nitride: semi_conductors/galium_nitride.md
+              - GaN on Silicon: semi_conductors/galium_nitride_on_silicon.md
+              - Germanium: semi_conductors/germanium.md
+              - Indium Phosphide: semi_conductors/indium.md
+              - Organic: semi_conductors/organic.md
+              - Perovskite: semi_conductors/perovskite.md
+              - Silicon: semi_conductors/silicon.md
+              - Silicon carbide: semi_conductors/silicon_carbide.md
+      - Materials:
+          - Conductors:
+              - Alloys:
+                  - Brass: conductors/alloys/brass.md
+                  - Bronze: conductors/alloys/bronze.md
+                  - Nichrome: conductors/alloys/nichrome.md
+              - Graphite: conductors/graphite.md
+              - Ionic:
+                  - Liquids: conductors/ionic/liquids.md
+                  - Electrolyte solutions: conductors/ionic/electrolyte_solutions.md
+                  - Solid-state Electrolyte: conductors/ionic/solid-state_electrolytes.md
+              - Metals:
+                  - Aluminium: conductors/metals/aluminium.md
+                  - Copper: conductors/metals/copper.md
+                  - Gold: conductors/metals/gold.md
+                  - Iron: conductors/metals/iron.md
+                  - Tin: conductors/metals/tin.md
+                  - Silver: conductors/metals/silver.md
+              - Plasma: conductors/plasma.md
+          - Insulators:
+              - Ceramic: insulators/ceramic.md
+              - "Cross-linked Polyethylene": insulators/cross-linked_polyethylene.md
+              - Epoxy resin: insulators/epoxy_resine.md
+              - Glass: insulators/glass.md
+              - Mica: insulators/mica.md
+              - Polyethylene: insulators/polyethylene.md
+              - Polypropylene: insulators/polypropylene.md
+              - PVC: insulators/polyvinyl_chloride.md
+              - Silicon rubber: insulators/silicon_rubber.md
+              - Teflon: insulators/teflon.md
+  - Systems & Hardware:
+      - Hardware components:
+          - Battery: hardware/battery.md
+          - GPU: hardware/gpu.md
+          - Keyboard: hardware/keyboard.md
+          - Motherboard: hardware/motherboard.md
+          - Processor: hardware/processor.md
+          - RAM: hardware/ram.md
+          - Storage: hardware/storage.md
+          - Touchpad: hardware/touchpad.md
+      - Home appliances:
+          - Air conditioner: home_appliances/air_conditioner.md
+          - Bulb: home_appliances/bulb.md
+          - CFL Bulb: home_appliances/cfl_bulb.md
+          - Dishwasher: home_appliances/dishwasher.md
+          - Dryer: home_appliances/dryer.md
+          - Freezer: home_appliances/freezer.md
+          - Fridge: home_appliances/fridge.md
+          - LED: home_appliances/led.md
+          - Microwave: home_appliances/microwave.md
+          - Oven: home_appliances/oven.md
+          - Television: home_appliances/television.md
+          - Toaster: home_appliances/toaster.md
+          - Speaker: home_appliances/speaker.md
+          - Stove: home_appliances/stove.md
+          - Vacuum cleaner: home_appliances/vacuum.md
+          - Washing machine: home_appliances/washing_machine.md
+  - Energy:
+      - Sources:
+          - Biomass: energy_source/biomass.md
+          - Coal: energy_source/coal.md
+          - Geothermal: energy_source/geothermal.md
+          - Hydropower: energy_source/hydropower.md
+          - Natural gas: energy_source/natural_gas.md
+          - Nuclear: energy_source/nuclear.md
+          - Oil: energy_source/oil.md
+          - Solar: energy_source/solar.md
+          - Tidal: energy_source/tydal.md
+          - Wave: energy_source/wave.md
+          - Wind: energy_source/wind.md
+  - Market & Buying Guides:
+      - "Understanding Surge Protectors Protecting Your Electronics from Power Surges": market/understanding_surge_protectors_protecting_your_electronics_from_power_surges.md
+      - "Decoding Current Transformers A Guide for Energy Monitoring and Protection": market/decoding_current_transformers_a_guide_for_energy_monitoring_and_protection.md
+      - "Understanding and Choosing the Right Power Inverter for Your Needs": market/understanding_and_choosing_the_right_power_inverter_for_your_needs.md
+      - Selecting the Right MCB A Guide to Miniature Circuit Breakers: market/selecting_the_right_mcb_a_guide_to_miniature_circuit_breakers.md
+      - Solar Panel Efficiency Understanding the Key Metric for Renewable Energy: market/solar_panel_efficiency_understanding_the_key_metric_for_renewable_energy.md
+      - Choosing the Right Battery Chemistry A Buying Guide to LiFePO4 vs. Lead-Acid for Home Energy Storage: market/choosing_the_right_battery_chemistry_a_buying_guide_to_lifepo4_vs_lead_acid_for_home_energy_storage.md
+      - Selecting the Right Uninterruptible Power Supply (UPS) A Guide to Topologies and Protection: market/selecting_the_right_uninterruptible_power_supply_ups_a_guide_to_topologies_and_protection.md
+      - Upgrading to Smart Circuit Breakers A Buying Guide for Modern Home Energy Management: market/upgrading_to_smart_circuit_breakers_a_buying_guide_for_modern_home_energy_management.md
+      - Selecting the Right Solar Inverter Architecture Microinverters vs. String Inverters vs. Power Optimizers: market/selecting_the_right_solar_inverter_architecture_microinverters_vs_string_inverters_vs_power_optimizers.md
+      - The Buyer’s Guide to Generator Transfer Switches Manual vs. Automatic Backup Solutions: market/the_buyers_guide_to_generator_transfer_switches_manual_vs_automatic_backup_solutions.md
+      - Deciphering Battery Chemistries A Buyer’s Guide to LFP vs. NMC Home Energy Storage: market/deciphering_battery_chemistries_a_buyers_guide_to_lfp_vs_nmc_home_energy_storage.md
+      - Beyond the Plug A Buyer’s Guide to Level 2 EVSE (Smart vs. Standard Home Chargers): market/beyond_the_plug_a_buyers_guide_to_level_2_evse_smart_vs_standard_home_chargers.md
+      - Pure Power for Sensitive Electronics A Buyer’s Guide to Pure Sine Wave vs. Simulated Sine Wave UPS Systems: market/pure_power_for_sensitive_electronics_a_buyers_guide_to_pure_sine_wave_vs_simulated_sine_wave_ups_systems.md
+  - Future Tech & Smart Home:
+      - "Understanding Electricity The Invisible Force Powering Our World": smart_home/understanding_electricity_the_invisible_force_powering_our_world.md
+      - Understanding Bidirectional EV Chargers Powering Your Home and Beyond: smart_home/understanding_bidirectional_ev_chargers_powering_your_home_and_beyond.md
+      - Wireless Power Transfer The Resonant Revolution in Smart Home Tech: smart_home/wireless_power_transfer_the_resonant_revolution_in_smart_home_tech.md
+      - Gallium Nitride (GaN) Chargers A Smaller, More Efficient Future for Power Delivery: smart_home/gallium_nitride_gan_chargers_a_smaller_more_efficient_future_for_power_delivery.md
+      - Smart Circuit Breakers Revolutionizing Home Electrical Safety and Energy Management: smart_home/smart_circuit_breakers_revolutionizing_home_electrical_safety_and_energy_management.md
+      - The Silicon Carbide (SiC) Revolution Powering the Next Generation of Smart Homes: smart_home/the_silicon_carbide_sic_revolution_powering_the_next_generation_of_smart_homes.md
+      - Solid-State Transformers The Intelligent Gateway to the Next-Generation Smart Grid: smart_home/solid_state_transformers_the_intelligent_gateway_to_the_next_generation_smart_grid.md
+      - Bidirectional Charging Turning Your Electric Vehicle into a Smart Home Power Plant: smart_home/bidirectional_charging_turning_your_electric_vehicle_into_a_smart_home_power_plant.md
+      - Beyond the Battery How Graphene Supercapacitors are Redefining Home Energy Storage: smart_home/beyond_the_battery_how_graphene_supercapacitors_are_redefining_home_energy_storage.md
+      - Shrinking the Power Brick How Gallium Nitride (GaN) is Revolutionizing Smart Home Efficiency: smart_home/shrinking_the_power_brick_how_gallium_nitride_gan_is_revolutionizing_smart_home_efficiency.md
+      - The Rise of the Residential DC Microgrid Eliminating Conversion Loss in the Smart Home: smart_home/the_rise_of_the_residential_dc_microgrid_eliminating_conversion_loss_in_the_smart_home.md
+      - Revolutionizing the Load Center A Deep Dive into Intelligent Smart Electrical Panels: smart_home/revolutionizing_the_load_center_a_deep_dive_into_intelligent_smart_electrical_panels.md
+      - Powering the Future A Guide to Bidirectional Charging and Vehicle-to-Home (V2H) Integration: smart_home/powering_the_future_a_guide_to_bidirectional_charging_and_vehicle_to_home_v2h_integration.md
+  - Projects & DIY:
+      - "Electricity Powering Your 2026 and Beyond!": projects/electricity_powering_your_2026_and_beyond.md
+      - "Choosing the Right Gauge Wire for Your DIY Project A Practical Guide": projects/choosing_the_right_gauge_wire_for_your_diy_project_a_practical_guide.md
+      - "Demystifying the ESP32 A Maker's Guide to Wireless Microcontrollers": projects/demystifying_the_esp32_a_makers_guide_to_wireless_microcontrollers.md
+      - Building Your Own DIY Adjustable Voltage Bench Power Supply A Practical Guide: projects/building_your_own_diy_adjustable_voltage_bench_power_supply_a_practical_guide.md
+      - Understanding Rotary Dimmer Switches A Guide for DIY Home Lighting: projects/understanding_rotary_dimmer_switches_a_guide_for_diy_home_lighting.md
+      - Safeguarding Your Electronics A DIY Guide to Whole-House Surge Protective Devices (SPD): projects/safeguarding_your_electronics_a_diy_guide_to_whole_house_surge_protective_devices_spd.md
+      - Variable Frequency Drives (VFDs) Unlocking Precision Control for DIY Workshop Machinery: projects/variable_frequency_drives_vfds_unlocking_precision_control_for_diy_workshop_machinery.md
+      - Monitoring Your Mains A DIY Guide to Current Transformer (CT) Sensors for Home Energy Tracking: projects/monitoring_your_mains_a_diy_guide_to_current_transformer_ct_sensors_for_home_energy_tracking.md
+      - Guarding the Gate A DIY Guide to Selecting and Installing Whole-House Surge Protective Devices (SPDs): projects/guarding_the_gate_a_diy_guide_to_selecting_and_installing_whole_house_surge_protective_devices_spds.md
+      - Switching Power Silently A DIY Guide to Solid State Relays (SSRs) for Precision Automation: projects/switching_power_silently_a_diy_guide_to_solid_state_relays_ssrs_for_precision_automation.md
+      - Taming the Inrush A DIY Guide to Installing Soft Starters for High-Torque Motors: projects/taming_the_inrush_a_diy_guide_to_installing_soft_starters_for_high_torque_motors.md
+      - Expanding Your Home’s Electrical Reach A DIY Guide to Subpanel Sizing and Installation: projects/expanding_your_homes_electrical_reach_a_diy_guide_to_subpanel_sizing_and_installation.md
+      - Monitoring the Flow A DIY Guide to Selecting and Installing Whole-Home Energy Monitors: projects/monitoring_the_flow_a_diy_guide_to_selecting_and_installing_whole_home_energy_monitors.md
+      - Mastering the Glow A DIY Guide to Forward Phase vs. Reverse Phase Dimming: projects/mastering_the_glow_a_diy_guide_to_forward_phase_vs_reverse_phase_dimming.md
+  - Tags: tags/tags.md
+
+copyright: Copyright &copy; 2025 Alexis Carbillet
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  features:
+    - header.search
+    - search.suggest
+    - search.highlight
+    - palette.toggle
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: default
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/toggle-switch-off
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/toggle-switch
+        name: Switch to dark mode
+
+plugins:
+  - blog:
+      authors_file: blog/.authors.yml
+  - search:
+      lang: en
+      pipeline:
+        - stemmer
+        - stopWordFilter
+        - trimmer
+  - tags:
+      tags_file: tags/tags.md
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/solid/house
+      link: https://alexis-carbillet.com/
+    - icon: fontawesome/solid/code
+      link: https://coding.alexis-carbillet.com/
+    - icon: fontawesome/solid/cat
+      link: https://cats.alexis-carbillet.com/
+    - icon: fontawesome/solid/server
+      link: https://hardware.alexis-carbillet.com/

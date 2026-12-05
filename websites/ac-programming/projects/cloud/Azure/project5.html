@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Azure IAM Guide</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Azure IAM Guide" name="description">
+<meta content="alexis carbillet, carbillet, cloud, Azure, IAM" name="keywords">
+<meta content="Alexis Carbillet" name="author">
+<meta content="Azure IAM Guide" property="og:title">
+<meta content="Azure IAM Guide" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/cloud/Azure/project5.html" property="og:url">
+<meta content="website" property="og:type">
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<link href="../../../css/structure.css" rel="stylesheet">
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item"><a class="nav-link js-scroll-trigger" href="#article">Article</a></li>
+<li class="nav-item"><a class="nav-link js-scroll-trigger" href="#contact">Contact</a></li>
+<li class="nav-item"><a class="nav-link js-scroll-trigger" href="../../../index.html#cloud">Main</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container"></div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Build a Serverless API with Azure Functions & IAM</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12">
+<!-- Step 0: Install Azure CLI -->
+<h6>Step 0: Install Azure CLI</h6>
+<p>Before managing Azure IAM or Functions, install the <strong>Azure CLI</strong>:</p>
+<pre><code># Windows: MSI installer
+https://aka.ms/installazurecliwindows
+
+# macOS: Homebrew
+brew update && brew install azure-cli
+
+# Linux: Run this script
+curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+
+# Login
+az login
+
+# Set default subscription (if you have multiple)
+az account set --subscription "SUBSCRIPTION_ID"
+</code></pre>
+<!-- Existing Azure Functions content -->
+<h6>Create a Function App</h6>
+<p>Go to Azure Portal &gt; Create a Resource &gt; Compute &gt; Function App</p>
+<ul>
+<li>Runtime stack: Python</li>
+<li>Region: Closest to your users</li>
+<li>Hosting plan: Consumption (pay-per-use)</li>
+</ul>
+<h6>Choose the Trigger Type: HTTP</h6>
+<p>Add an HTTP-triggered function and write the code as before.</p>
+<pre><code>import azure.functions as func
+import json
+
+def main(req: func.HttpRequest) -&gt; func.HttpResponse:
+    name = req.params.get('name')
+    if not name:
+        try:
+            req_body = req.get_json()
+        except ValueError:
+            pass
+        else:
+            name = req_body.get('name')
+
+    if name:
+        return func.HttpResponse(f"Hello, {name}!")
+    else:
+        return func.HttpResponse("Please pass a name on the query string or in the request body", status_code=400)</code></pre>
+<!-- Azure IAM Content -->
+<h6>Step 1: Understanding Azure IAM (Role-Based Access Control)</h6>
+<p>Azure IAM allows you to control <strong>who can access your resources</strong> and <strong>what they can do</strong>. You assign roles to users, groups, and service principals.</p>
+<ul>
+<li><strong>Built-in Roles:</strong> Owner, Contributor, Reader, and many service-specific roles.</li>
+<li><strong>Custom Roles:</strong> Create your own role with precise permissions.</li>
+<li><strong>Scope:</strong> Assign roles at subscription, resource group, or individual resource level.</li>
+</ul>
+<!-- Step 2: Example IAM Scenario -->
+<h6>Step 2: IAM Scenario</h6>
+<p>Imagine a project with three teams:</p>
+<ul>
+<li>Dev Team &ndash; deploys Functions</li>
+<li>Ops Team &ndash; manages resources like Storage & Networking</li>
+<li>Audit Team &ndash; reviews logs and monitors security</li>
+</ul>
+<p>We can assign roles as follows:</p>
+<pre><code># Assign Contributor role to Dev Team
+az role assignment create \
+  --assignee devteam@example.com \
+  --role "Contributor" \
+  --scope /subscriptions/SUBSCRIPTION_ID/resourceGroups/MY_RESOURCE_GROUP
+
+# Assign Owner role to Ops Team
+az role assignment create \
+  --assignee opsteam@example.com \
+  --role "Owner" \
+  --scope /subscriptions/SUBSCRIPTION_ID/resourceGroups/MY_RESOURCE_GROUP
+
+# Assign Reader role to Audit Team
+az role assignment create \
+  --assignee auditteams@example.com \
+  --role "Reader" \
+  --scope /subscriptions/SUBSCRIPTION_ID
+</code></pre>
+<h6>Step 3: Service Principals</h6>
+<p>Use service principals for apps or automation to access resources securely:</p>
+<pre><code># Create a service principal
+az ad sp create-for-rbac --name "my-app-sp" --role Contributor --scopes /subscriptions/SUBSCRIPTION_ID/resourceGroups/MY_RESOURCE_GROUP
+
+# Output contains appId, password, and tenant for authentication in your code
+</code></pre>
+<h6>Step 4: View IAM Assignments</h6>
+<pre><code># List role assignments for a resource group
+az role assignment list --scope /subscriptions/SUBSCRIPTION_ID/resourceGroups/MY_RESOURCE_GROUP --output table</code></pre>
+<h6>Step 5: Best Practices</h6>
+<ul>
+<li>Follow principle of least privilege: assign only needed roles.</li>
+<li>Use groups for team-based permissions.</li>
+<li>Audit role assignments periodically.</li>
+<li>Use service principals for automation, never user accounts.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center"></div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="../../../js/structure.js"></script>
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<script>
+      $(function () {
+        $('[data-bs-toggle="tooltip"]').tooltip();
+      })
+    </script>
+</body>
+</html>

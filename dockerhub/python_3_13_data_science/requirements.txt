@@ -1,0 +1,51 @@
+# Data Manipulation and Analysis
+numpy
+pandas
+pyarrow
+fastparquet
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+bokeh
+
+# Machine Learning
+scikit-learn
+xgboost
+lightgbm
+catboost
+
+# Deep Learning
+tensorflow
+keras
+torch
+torchvision
+
+# Statistical and Scientific Computing
+scipy
+statsmodels
+
+# Natural Language Processing
+nltk
+spacy
+transformers
+
+# Web Scraping and APIs
+requests
+beautifulsoup4
+scrapy
+
+# Utility Libraries
+joblib
+pytest
+ipython
+jupyter
+
+# Big Data and Parallel Processing
+dask
+pyspark
+
+# Database Interaction
+sqlalchemy
+psycopg2-binary

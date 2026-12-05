@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Proof of Work Explained</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Proof of Work Explained" name="description">
+<meta content="alexis carbillet, carbillet, blockchain, go" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Alexis Carbillet" property="og:title">
+<meta content="Proof of Work Explained" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/blockchain/articles/article3.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#go">Go Example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#cyber">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Proof of Work Explained</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>If you&rsquo;ve heard of Bitcoin or blockchain, you&rsquo;ve probably heard of Proof of Work (PoW) &mdash; the mechanism that makes blockchains secure and decentralized. But how does it actually work?</p>
+<p>In this article, we'll explain PoW in simple terms and implement it in Go. You&rsquo;ll see how it prevents spam and fraud in distributed systems and why it's the engine behind cryptocurrencies like Bitcoin.</p>
+<h6>What Is Proof of Work?</h6>
+<p>Proof of Work is a computational puzzle. It&rsquo;s hard to solve, but easy to verify.</p>
+<p>The idea is to add a new block to the blockchain, you must find a value (called a nonce) that makes the block&rsquo;s hash start with a certain number of zeros.</p>
+<p>This process is called mining. It:</p>
+<ul>
+<li>Slows down block creation</li>
+<li>Requires real-world computational effort (i.e., work)</li>
+<li>Makes attacking the chain costly</li>
+</ul>
+<h6>A Simple Example</h6>
+<p>Let&rsquo;s say we want a block&rsquo;s SHA-256 hash to start with two zeros, like 00ab3f.... You can&rsquo;t guess it directly. So you:</p>
+<ul>
+<li>Try a nonce (number)</li>
+<li>Hash the block + nonce</li>
+<li>Check if the hash starts with 00</li>
+<li>Repeat until you succeed</li>
+</ul>
+<p>That&rsquo;s Proof of Work!</p>
+<h6>Implementing PoW in Go</h6>
+<p>See the following section.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== GO SECTION ============================ -->
+<section class="bg-light" id="go">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Go example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code>package main
+
+import (
+    "crypto/sha256"
+    "encoding/hex"
+    "fmt"
+    "strconv"
+    "strings"
+    "time"
+)
+
+type Block struct {
+    Index     int
+    Timestamp string
+    Data      string
+    PrevHash  string
+    Hash      string
+    Nonce     int
+}
+
+func calculateHash(block Block) string {
+    record := strconv.Itoa(block.Index) + block.Timestamp + block.Data + block.PrevHash + strconv.Itoa(block.Nonce)
+    h := sha256.New()
+    h.Write([]byte(record))
+    return hex.EncodeToString(h.Sum(nil))
+}
+
+func mineBlock(block *Block, difficulty int) {
+    target := strings.Repeat("0", difficulty)
+    for {
+        hash := calculateHash(*block)
+        if strings.HasPrefix(hash, target) {
+            block.Hash = hash
+            return
+        }
+        block.Nonce++
+    }
+}
+
+func createGenesisBlock(difficulty int) Block {
+    block := Block{
+        Index:     0,
+        Timestamp: time.Now().String(),
+        Data:      "Genesis Block",
+        PrevHash:  "",
+    }
+    mineBlock(&block;, difficulty)
+    return block
+}
+
+func generateNextBlock(prevBlock Block, data string, difficulty int) Block {
+    block := Block{
+        Index:     prevBlock.Index + 1,
+        Timestamp: time.Now().String(),
+        Data:      data,
+        PrevHash:  prevBlock.Hash,
+    }
+    mineBlock(&block;, difficulty)
+    return block
+}
+
+func main() {
+    var blockchain []Block
+    difficulty := 4 // Adjust for faster or slower mining
+
+    genesis := createGenesisBlock(difficulty)
+    blockchain = append(blockchain, genesis)
+
+    for i := 1; i &lt;= 3; i++ {
+        fmt.Printf("Mining block #%d...\n", i)
+        newBlock := generateNextBlock(blockchain[len(blockchain)-1], fmt.Sprintf("Block %d data", i), difficulty)
+        blockchain = append(blockchain, newBlock)
+    }
+
+    for _, block := range blockchain {
+        fmt.Printf("\nIndex: %d\nNonce: %d\nHash: %s\nPrevHash: %s\n", block.Index, block.Nonce, block.Hash, block.PrevHash)
+    }
+}</code></pre>
+<h6>What Did We Build?</h6>
+<p>Each block is mined until its hash matches the required difficulty.</p>
+<p>The Nonce is incremented until the hash is valid.</p>
+<p>This simulates how Bitcoin and others ensure blocks aren&rsquo;t created instantly or maliciously.</p>
+<h6>Why It Matters</h6>
+<p>Makes it hard to add blocks (security)</p>
+<p>Makes it easy to verify blocks (speed)</p>
+<p>Makes attacking the blockchain expensive (protection)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

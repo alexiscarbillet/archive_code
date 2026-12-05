@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Flow maps</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What are flow maps? How to implement them in python?" name="description">
+<meta content="alexis carbillet, carbillet, data visualization, python, Flow maps" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What are flow maps?" property="og:title">
+<meta content="What are flow maps? How to implement them in python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Viz/Spatial/flow.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#advanced">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Flow maps</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Flow maps are a type of spatial visualization that depict the movement or flow of objects, people, goods, or information between different locations or regions. They provide a visual representation of the paths and volumes of movement, helping to understand the spatial patterns and connections between origins and destinations.</p>
+<p>Flow maps typically use lines or arrows to indicate the flow between locations. The width or thickness of the lines or arrows can represent the volume or magnitude of the flow. For example, a thicker line may indicate a higher volume of goods being transported between two cities.</p>
+<p>One of the key features of flow maps is that they emphasize the directional nature of movement. Arrows or lines often have specific start and end points, showing the origin and destination of the flow. This directional information is crucial in understanding the interactions and relationships between different regions.</p>
+<p>Flow maps can be used to visualize various types of movements, such as migration patterns, trade routes, transportation networks, or communication flows. They can provide insights into the connections between different regions, identify transportation bottlenecks, analyze the impact of infrastructure changes, or help plan logistics and resource allocation.</p>
+<p>By using flow maps, complex movement patterns can be simplified and communicated effectively, allowing viewers to grasp the spatial relationships and dynamics of the flows at a glance.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code><p>
+			import matplotlib.pyplot as plt
+			import numpy as np
+
+			# Generate random flow data
+			num_flows = 50
+			x = np.random.rand(num_flows)  # X-coordinate of flow start points
+			y = np.random.rand(num_flows)  # Y-coordinate of flow start points
+			dx = np.random.randn(num_flows) * 0.1  # X-component of flow vectors
+			dy = np.random.randn(num_flows) * 0.1  # Y-component of flow vectors
+			flows = np.column_stack([x, y, dx, dy])  # Combine flow data
+
+			# Create a scatter plot to represent flow start points
+			plt.scatter(x, y, color='blue', alpha=0.5)
+
+			# Add flow lines to the plot
+			for flow in flows:
+				plt.arrow(flow[0], flow[1], flow[2], flow[3], color='red', alpha=0.3,
+						  head_width=0.02, head_length=0.02)
+
+			# Set plot title and axis labels
+			plt.title('Flow Map')
+			plt.xlabel('X-coordinate')
+			plt.ylabel('Y-coordinate')
+
+			# Set plot limits
+			plt.xlim(0, 1)
+			plt.ylim(0, 1)
+
+			# Display the plot
+			plt.show()
+			</p></code></pre>
+<p>In this example, we first generate random flow data consisting of start points (x and y coordinates) and flow vectors (dx and dy components). We then use Matplotlib to create a scatter plot to represent the start points as blue dots, and arrows are added to represent the flows using the arrow() function. The plot is then customized with a title, axis labels, and limits before being displayed using plt.show().</p>
+<p>Note that this is a basic example, and you can customize the visualization further by adjusting colors, line styles, arrow sizes, or incorporating real data to create more meaningful flow maps.</p>
+<img alt="flow map result" class="center" src="../../../img/vis/flow.png">
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

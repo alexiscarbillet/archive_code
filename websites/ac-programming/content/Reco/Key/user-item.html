@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>User - Item</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What is the influence of the user and items on a recommendation system?" name="description">
+<meta content="alexis carbillet, carbillet, python, recommendation system, user, item" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What is the influence of the user and items on a recommendation system?" property="og:title">
+<meta content="What is the influence of the user and items on a recommendation system?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Reco/Key/user-item.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#rs">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">User - Item</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>In the intricate world of recommendation systems, the foundation lies in how users and items are represented. The effectiveness of a recommendation hinges on how well these entities are characterized and understood. Let's explore the essential aspects of user and item representation:</p>
+<p>Users are the driving force behind recommendation systems. Understanding their preferences, behaviors, and interactions is crucial for providing accurate suggestions. User profiles can encompass a variety of information, including demographic data, past interactions, search history, purchase history, and explicit preferences expressed through ratings or reviews. These profiles form the basis for tailoring recommendations to individual users.</p>
+<p>Items, on the other hand, can be anything from products, movies, songs, articles, or even friends in a social network. Capturing the essence of an item requires a thorough understanding of its characteristics. This is achieved through item features and descriptors, which could range from genre tags, content attributes, textual descriptions, release dates, and more. For instance, a movie could be characterized by its genre, director, lead actors, and user-generated tags.</p>
+<p>A powerful technique in recommendation systems is the use of embeddings. Embeddings are low-dimensional vector representations of users and items in a latent space. They capture the underlying relationships and patterns present in user-item interactions. Techniques like Word2Vec and matrix factorization are commonly used to generate these embeddings. By mapping users and items into this latent space, recommendation algorithms can effectively learn and leverage complex interactions.</p>
+<p>User and item information can be both categorical (e.g., genres, countries) and numerical (e.g., ratings, prices). Handling these different types of data requires preprocessing techniques. One-hot encoding, label encoding, and feature scaling are employed to transform and normalize the data, making it suitable for various recommendation algorithms.</p>
+<p>In many scenarios, recommendations can be enriched by considering contextual information. Contextual factors such as time of day, location, or even a user's mood can significantly influence their preferences. Incorporating contextual information into the representation of users and items can lead to more accurate and personalized recommendations.</p>
+<p>User preferences and item characteristics are not static; they evolve over time. Recommendation systems need to adapt to these changes. Techniques like matrix factorization with temporal dynamics or recurrent neural networks (RNNs) can capture the temporal aspects of user-item interactions, ensuring that recommendations stay relevant as users' tastes shift.</p>
+<p>In the realm of recommendation systems, user and item representation is the canvas upon which algorithms paint their suggestions. The art lies in capturing the essence of users and items in a way that enables accurate and personalized recommendations, enhancing user experiences and driving engagement.</p>
+<p>In the next section, we will delve into the various similarity and distance metrics that underpin the relationships between users and items, further enhancing our understanding of recommendation systems' inner workings.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code>import gensim
+from gensim.models import Word2Vec
+import numpy as np
+
+# Sample user-item interactions
+interactions = [
+    ("user1", "item1"),
+    ("user1", "item2"),
+    ("user2", "item1"),
+    ("user3", "item2"),
+    ("user3", "item3"),
+    # ... more interactions
+]
+
+# Create Word2Vec model
+model = Word2Vec(interactions, vector_size=10, window=5, min_count=1, sg=1)
+
+# Sample users and items
+users = ["user1", "user2", "user3"]
+items = ["item1", "item2", "item3"]
+
+# Function to get user or item embeddings
+def get_embedding(entity):
+    try:
+        return model.wv[entity]
+    except KeyError:
+        return np.zeros(model.vector_size)  # Return zero vector for missing entities
+
+# Create user and item embeddings
+user_embeddings = {user: get_embedding(user) for user in users}
+item_embeddings = {item: get_embedding(item) for item in items}
+
+# Calculate similarity between a user and an item using cosine similarity
+def calculate_similarity(user_embedding, item_embedding):
+    return np.dot(user_embedding, item_embedding) / (np.linalg.norm(user_embedding) * np.linalg.norm(item_embedding))
+
+# Sample recommendation: Recommend items for a specific user
+target_user = "user1"
+recommended_items = []
+
+for item in items:
+    similarity = calculate_similarity(user_embeddings[target_user], item_embeddings[item])
+    recommended_items.append((item, similarity))
+
+# Sort recommended items based on similarity
+recommended_items = sorted(recommended_items, key=lambda x: x[1], reverse=True)
+
+# Print recommended items
+print(f"Recommended items for {target_user}:")
+for item, similarity in recommended_items:
+    print(f"{item} (Similarity: {similarity:.2f})")</code></pre>
+<p>Results:</p>
+<pre><code>item1 (Similarity: -0.11)
+item2 (Similarity: -0.21)
+item3 (Similarity: -0.37)</code></pre>
+<p>In this example, we create embeddings for users and items using the Word2Vec model. We calculate the cosine similarity between the user and each item's embeddings to generate recommendations for a specific user.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

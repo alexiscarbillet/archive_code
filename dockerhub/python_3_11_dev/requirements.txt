@@ -1,0 +1,30 @@
+# Development Tools
+black
+flake8
+isort
+mypy
+pytest
+debugpy
+
+# Web Frameworks
+flask
+django
+fastapi
+
+# Data Manipulation
+numpy
+pandas
+
+# HTTP Clients
+requests
+httpx
+
+# CLI Tools
+click
+typer
+rich
+
+# Optional Libraries
+jupyterlab
+prometheus-client
+sentry-sdk

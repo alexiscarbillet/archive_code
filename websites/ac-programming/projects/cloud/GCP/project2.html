@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>AI-Powered Chatbot</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="AI-Powered Chatbot" name="description">
+<meta content="alexis carbillet, carbillet, cloud, GCP, AI, chatbot" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="AI-Powered Chatbot" property="og:title">
+<meta content="AI-Powered Chatbot" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/cloud/GCP/project2.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#cloud">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">AI-Powered Chatbot</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12">
+<h6>Technologies used:</h6>
+<ul>
+<li>Dialogflow CX (natural language processing)</li>
+<li>Cloud Functions / Cloud Run (webhooks to trigger backend logic)</li>
+<li>Cloud Firestore / Cloud SQL (store conversations or user data)</li>
+<li>Frontend: HTML/JS web chat widget or integration with Telegram, WhatsApp, etc.</li>
+</ul>
+<h6>Enable Required GCP APIs</h6>
+<pre><code>gcloud services enable dialogflow.googleapis.com \
+  cloudfunctions.googleapis.com \
+  firestore.googleapis.com \
+  run.googleapis.com</code></pre>
+<h6>Create a Dialogflow CX Agent</h6>
+<p>Dialogflow CX is the advanced version of Dialogflow ES.</p>
+<pre><code>gcloud auth application-default login
+gcloud config set project your-gcp-project
+
+gcloud dialogflow cx agents create \
+  --display-name="Chatbot CX" \
+  --location=global \
+  --default-language-code=en \
+  --time-zone="Europe/Paris"</code></pre>
+<p>You can also create the agent via the Dialogflow CX console.</p>
+<h6>Design Your Chatbot&rsquo;s Conversations</h6>
+<p>Dialogflow CX uses Flows, Pages, and Intents.</p>
+<p>Example:</p>
+<ul>
+<li>Flow: Main</li>
+<ul>
+<li>Page: Welcome</li>
+<li>Intents:</li>
+<ul>
+<li>greet: matches &ldquo;hi&rdquo;, &ldquo;hello&rdquo;</li>
+<li>ask_hours: matches &ldquo;what are your hours?&rdquo;</li>
+<li>ask_price: matches &ldquo;how much does it cost?&rdquo;</li>
+</ul>
+</ul>
+</ul>
+<h6>Create a Cloud Function for Webhook</h6>
+<p>Example: Node.js webhook handler</p>
+<pre><code>exports.dialogflowWebhook = (req, res) =&gt; {
+  const tag = req.body.fulfillmentInfo.tag;
+
+  if (tag === "get-business-hours") {
+    res.send({
+      fulfillment_response: {
+        messages: [{ text: { text: ["We are open from 9 AM to 5 PM."] } }]
+      }
+    });
+  } else {
+    res.send({
+      fulfillment_response: {
+        messages: [{ text: { text: ["Sorry, I didn&rsquo;t get that."] } }]
+      }
+    });
+  }
+};</code></pre>
+<p>Deploy it:</p>
+<pre><code>gcloud functions deploy dialogflowWebhook \
+  --runtime=nodejs20 \
+  --trigger-http \
+  --allow-unauthenticated \
+  --entry-point=dialogflowWebhook \
+  --region=us-central1</code></pre>
+<p>Save the HTTPS URL for the webhook.</p>
+<h6>Connect Webhook in Dialogflow CX</h6>
+<p>Go to your agent &rarr; Manage &rarr; Webhooks</p>
+<p>Create a new webhook</p>
+<p>Paste the Cloud Function URL</p>
+<p>Assign webhook tags to specific intents or pages (e.g., get-business-hours)</p>
+<h6>Integrate a Frontend Chat UI</h6>
+<p>Use a library like BotUI, Kommunicate, or Dialogflow Messenger.</p>
+<p>Example using Dialogflow Messenger:</p>
+<p>In your HTML:</p>
+<pre><code>&lt;script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"&gt;&lt;/script&gt;
+&lt;df-messenger
+  intent="WELCOME"
+  chat-title="Assistant"
+  agent-id="YOUR_AGENT_ID"
+  language-code="en"&gt;
+&lt;/df-messenger&gt;</code></pre>
+<h6>Add Firebase Auth or Database</h6>
+<p>Store chat logs or user sessions:</p>
+<pre><code>gcloud firestore databases create --region=us-central</code></pre>
+<p>In webhook:</p>
+<pre><code>const admin = require("firebase-admin");
+admin.initializeApp();
+const db = admin.firestore();
+await db.collection("chats").add({
+  userId: sessionId,
+  message: queryText,
+  timestamp: Date.now()
+});</code></pre>
+<h6>Deploy the Chatbot Anywhere</h6>
+<p>You can deploy the chat widget:</p>
+<ul>
+<li>On a static website (Cloud Storage or Firebase Hosting)</li>
+<li>Inside a React/Vue/Angular app</li>
+<li>Integrated into Telegram, WhatsApp, Slack, etc. via Dialogflow integrations</li>
+</ul>
+<p>In my case, it was in a static website in cloud storage. Here is how it was done:</p>
+<p>The bucket name must match your domain name (if using a custom domain) or can be any unique name if using default hosting.</p>
+<pre><code>gsutil mb -p your-project-id -c standard -l us-central1 gs://your-bucket-name</code></pre>
+<pre><code>gsutil web set -m index.html gs://your-bucket-name</code></pre>
+<p>Create a file named index.html with the chatbot code:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My AI Chatbot&lt;/title&gt;
+    &lt;meta charset="UTF-8" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welcome to My Site!&lt;/h1&gt;
+    &lt;p&gt;Ask me anything 👇&lt;/p&gt;
+
+    &lt;df-messenger
+      intent="WELCOME"
+      chat-title="Assistant"
+      agent-id="YOUR_AGENT_ID"
+      language-code="en"&gt;
+    &lt;/df-messenger&gt;
+
+    &lt;script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Upload the Website Files to the Bucket:</p>
+<pre><code>gsutil cp index.html gs://your-bucket-name</code></pre>
+<p>Make Files Publicly Accessible:</p>
+<pre><code>gsutil iam ch allUsers:objectViewer gs://your-bucket-name</code></pre>
+<p>Get Your Public URL:</p>
+<pre><code>https://storage.googleapis.com/your-bucket-name/index.html</code></pre>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

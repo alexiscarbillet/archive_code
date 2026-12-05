@@ -1,0 +1,18 @@
+{
+  "manifest_version": 2,
+  "name": "Top 10 Domains",
+  "version": "1.0",
+  "description": "Lists the top 10 most visited domains in your browsing history.",
+  "icons": {
+    "48": "icons/logo.png"
+  },
+  "browser_action": {
+    "default_icon": "icons/logo.png",
+    "default_popup": "popup.html",
+    "default_title": "Top 10 Domains"
+  },
+  "permissions": [
+    "history",
+    "activeTab"
+  ]
+}

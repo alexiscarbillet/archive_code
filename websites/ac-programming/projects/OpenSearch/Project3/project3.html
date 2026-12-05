@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Centralizing Kubernetes Logs Across GKE, AKS, and EKS Using OpenSearch</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Centralizing Kubernetes Logs Across GKE, AKS, and EKS Using OpenSearch" name="description">
+<meta content="alexis carbillet, carbillet, opensearch" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Centralizing Kubernetes Logs Across GKE, AKS, and EKS Using OpenSearch" property="og:title">
+<meta content="Centralizing Kubernetes Logs Across GKE, AKS, and EKS Using OpenSearch" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/OpenSearch/Project3/Project3.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto-Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#db">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Centralizing Kubernetes Logs Across GKE, AKS, and EKS Using OpenSearch</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>
+          In modern cloud infrastructures, logs are produced everywhere: applications, containers, system services, 
+          firewalls, and managed cloud services. Centralizing these logs is critical for threat detection, 
+          compliance, debugging, and observability. 
+        </p>
+<p>
+          Below is a unified architecture showing how <strong>GKE, AKS, and EKS</strong> clusters forward their logs 
+          into a centralized <strong>OpenSearch SIEM platform</strong>.
+        </p>
+<!-- ======================== ASCII GRAPH ============================ -->
+<h6>High-level Architecture Graph</h6>
+<pre><code>
+                          +---------------------------+
+                          |     OpenSearch Cluster    |
+                          |  (Dashboards + Alerting)  |
+                          +------------+--------------+
+                                       ^
+                                       |
+                                       | HTTPS / TLS
+                                       |
+             ---------------------------------------------------------
+             |                         |                            |
+             |                         |                            |
++------------------------+   +------------------------+   +------------------------+
+|   GKE Cluster (GCP)    |   |   AKS Cluster (Azure)  |   |   EKS Cluster (AWS)   |
++------------------------+   +------------------------+   +------------------------+
+| - Kubelet logs         |   | - Kubelet logs         |   | - Kubelet logs         |
+| - Pod stdout/stderr    |   | - Pod stdout/stderr    |   | - Pod stdout/stderr    |
+| - Control-plane logs   |   | - Control-plane logs   |   | - Control-plane logs   |
+| - Network logs         |   | - Network logs         |   | - Network logs         |
++-----------+------------+   +-----------+------------+   +-----------+------------+
+            |                            |                            |
+            v                            v                            v
+   +----------------+          +----------------+           +----------------+
+   | Filebeat /     |          | Filebeat /     |           | Filebeat /     |
+   | Fluent Bit DS  |          | Fluent Bit DS  |           | Fluent Bit DS  |
+   | (DaemonSet)    |          | (DaemonSet)    |           | (DaemonSet)    |
+   +--------+-------+          +--------+-------+           +--------+-------+
+            |                            |                            |
+            | Beats / Fluent Bit output  |                            |
+            -------------------------------   ---------------------------
+                                       \       /
+                                        \     /
+                                         \   /
+                           +-----------------------------+
+                           |         Logstash            |
+                           | (Enrichment / Parsing /     |
+                           |   Threat Classification)    |
+                           +-------------+---------------+
+                                         |
+                                         |
+                                  OpenSearch Indexes
+        </code></pre>
+<hr>
+<!-- ========================= LOG SOURCES ============================= -->
+<h6>Log Sources</h6>
+<p>You need sources that generate logs, such as:</p>
+<ul>
+<li>Linux syslogs</li>
+<li>Windows Event Logs</li>
+<li>NGINX/Apache logs</li>
+<li>Firewall logs</li>
+<li>IDS/IPS logs (e.g., Snort, Suricata)</li>
+</ul>
+<p>In Kubernetes clusters, logs mainly come from:</p>
+<ul>
+<li><strong>Container logs</strong> (stdout/stderr)</li>
+<li><strong>Kubelet logs</strong></li>
+<li><strong>Control-plane logs</strong> (depending on cloud provider)</li>
+<li><strong>Network and audit logs</strong></li>
+</ul>
+<hr>
+<!-- ========================= LOG SHIPPING ============================= -->
+<h6>Log Shipping</h6>
+<p>
+          To centralize logs from virtual machines or Kubernetes clusters, 
+          the most common and compatible tool is <strong>Filebeat</strong>, provided by Elastic 
+          and fully compatible with OpenSearch.
+        </p>
+<p><strong>Install Filebeat on Linux:</strong></p>
+<pre><code>sudo apt install filebeat</code></pre>
+<h6>Shipping logs from Kubernetes clusters (GKS, AKS, EKS)</h6>
+<p>Deploy Filebeat as a DaemonSet on each cluster:</p>
+<pre><code>kubectl apply -f https://raw.githubusercontent.com/elastic/beats/8.6/deploy/kubernetes/filebeat-kubernetes.yaml</code></pre>
+<p>Configure Filebeat to output to OpenSearch:</p>
+<pre><code>
+output.opensearch:
+  hosts: ["https://opensearch.yourdomain.com:9200"]
+  username: "admin"
+  password: "yourpassword"
+  ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
+        </code></pre>
+<hr>
+<!-- ========================= LOGSTASH ============================= -->
+<h6>Data Ingestion and Enrichment</h6>
+<p>
+          Logs are ingested and enriched using <strong>Logstash</strong>.
+        </p>
+<pre><code>
+input {
+  beats { port =&gt; 5044 }
+  file {
+    path =&gt; "/var/log/suricata/eve.json"
+    codec =&gt; json
+    type =&gt; "suricata"
+  }
+  file {
+    path =&gt; "/var/log/ufw.log"
+    start_position =&gt; "beginning"
+    sincedb_path =&gt; "/dev/null"
+    type =&gt; "firewall"
+  }
+}
+
+filter {
+  if "syslog" in [tags] {
+    grok { match =&gt; { "message" =&gt; "%{SYSLOGLINE}" } }
+    date { match =&gt; ["timestamp", "MMM  d HH:mm:ss", "MMM dd HH:mm:ss"] }
+  }
+
+  if "nginx" in [tags] or "apache" in [tags] {
+    grok { match =&gt; { "message" =&gt; "%{COMBINEDAPACHELOG}" } }
+    date { match =&gt; ["timestamp", "dd/MMM/yyyy:HH:mm:ss Z"] }
+    geoip { source =&gt; "clientip" }
+  }
+
+  if [type] == "suricata" and [event_type] == "alert" {
+    mutate { add_tag =&gt; ["suricata_alert"] }
+  }
+
+  if "winlogbeat" in [agent][type] or "windows" in [tags] {
+    mutate { add_tag =&gt; ["windows_event"] }
+  }
+
+  if [type] == "firewall" {
+    grok { match =&gt; { "message" =&gt; "%{SYSLOGTIMESTAMP:timestamp} %{IP:src_ip} .*DPT=%{NUMBER:dest_port}" } }
+    date { match =&gt; ["timestamp", "MMM dd HH:mm:ss"] }
+  }
+}
+
+output {
+  if "syslog" in [tags] {
+    opensearch { hosts =&gt; ["http://localhost:9200"] index =&gt; "syslog-%{+YYYY.MM.dd}" }
+  } else if "nginx" in [tags] or "apache" in [tags] {
+    opensearch { hosts =&gt; ["http://localhost:9200"] index =&gt; "web-logs-%{+YYYY.MM.dd}" }
+  } else if "suricata_alert" in [tags] {
+    opensearch { hosts =&gt; ["http://localhost:9200"] index =&gt; "suricata-%{+YYYY.MM.dd}" }
+  } else if "windows_event" in [tags] {
+    opensearch { hosts =&gt; ["http://localhost:9200"] index =&gt; "windows-logs-%{+YYYY.MM.dd}" }
+  } else if [type] == "firewall" {
+    opensearch { hosts =&gt; ["http://localhost:9200"] index =&gt; "firewall-logs-%{+YYYY.MM.dd}" }
+  } else {
+    opensearch { hosts =&gt; ["http://localhost:9200"] index =&gt; "misc-logs-%{+YYYY.MM.dd}" }
+  }
+}
+        </code></pre>
+<hr>
+<h6>Configuring Filebeat Tags</h6>
+<pre><code>
+filebeat.inputs:
+  - type: log
+    paths: ["/var/log/syslog"]
+    tags: ["syslog"]
+
+  - type: log
+    paths: ["/var/log/nginx/access.log"]
+    tags: ["nginx"]
+
+  - type: log
+    paths: ["/var/log/apache2/access.log"]
+    tags: ["apache"]
+        </code></pre>
+<hr>
+<h6>Index in OpenSearch</h6>
+<p>Create index templates for fields such as:</p>
+<ul>
+<li>timestamp</li>
+<li>source_ip / destination_ip</li>
+<li>log_level</li>
+<li>event_type</li>
+<li>kubernetes metadata</li>
+<li>cloud provider metadata</li>
+</ul>
+<hr>
+<h6>Dashboards</h6>
+<p>Use OpenSearch Dashboards to visualize:</p>
+<ul>
+<li>GeoIP attack maps</li>
+<li>Failed SSH login attempts</li>
+<li>Top malicious IP addresses</li>
+<li>Kubernetes pod activity</li>
+<li>Suricata alerts</li>
+</ul>
+<hr>
+<h6>Real-Time Threat Detection</h6>
+<p><strong>Example: SSH brute-force detection</strong></p>
+<pre><code>
+{
+  "size": 0,
+  "query": {
+    "bool": {
+      "must": [
+        { "match": { "event_type": "ssh_login_failed" } },
+        { "range": { "@timestamp": { "gte": "now-1m" } } }
+      ]
+    }
+  }
+}
+        </code></pre>
+<pre><code>return ctx.results[0].hits.total.value &gt; 10;</code></pre>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center"></div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="../../../js/structure.js"></script>
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<script>
+$(function () {
+  $('[data-bs-toggle="tooltip"]').tooltip();
+})
+</script>
+</body>
+</html>

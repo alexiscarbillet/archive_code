@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Alertmanager in Multi-Cluster Kubernetes Monitoring</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Learn how to deploy and configure Alertmanager for effective alerting in multi-cluster Kubernetes monitoring environments." name="description">
+<meta content="Prometheus, Alertmanager, Kubernetes, multi-cluster, monitoring, alerting, HA setup, federation" name="keywords">
+<!-- Control appearance when share by social media -->
+<meta content="Alertmanager in Multi-Cluster Kubernetes Monitoring" property="og:title">
+<meta content="Learn how to deploy and configure Alertmanager for effective alerting in multi-cluster Kubernetes monitoring environments." property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/Alermanager/Project17/Project17.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#sys">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Alertmanager in Multi-Cluster Kubernetes Monitoring</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<h6>Introduction</h6>
+<p>Managing alerts in a single Kubernetes cluster is straightforward, but multi-cluster environments introduce new challenges in consistency, routing, and scalability. Prometheus Alertmanager can be configured to provide unified alert handling across clusters, ensuring that alerts are routed and managed effectively without duplication or loss.</p>
+<h6>Challenges in Multi-Cluster Alerting</h6>
+<ul>
+<li>Each cluster often runs its own Prometheus instance.</li>
+<li>Alerts may be duplicated if not deduplicated centrally.</li>
+<li>Different teams or environments may require custom routing.</li>
+<li>Maintaining high availability across regions.</li>
+</ul>
+<h6>Architecture Options</h6>
+<p>Common approaches for integrating Alertmanager in multi-cluster setups include:</p>
+<ul>
+<li><strong>Federated Prometheus:</strong> Each cluster sends alerts to a central Alertmanager instance.</li>
+<li><strong>HA Alertmanager Mesh:</strong> Multiple Alertmanager nodes communicate over a gossip protocol to synchronize state.</li>
+<li><strong>Per-Cluster Alertmanager:</strong> Local alerting with selective forwarding to central management tools.</li>
+</ul>
+<h6>Example: Centralized Alertmanager for Multiple Clusters</h6>
+<pre><code>receivers:
+- name: 'slack-notifications'
+  slack_configs:
+  - channel: '#alerts'
+    send_resolved: true
+    api_url: 'https://hooks.slack.com/services/XXXX/YYYY/ZZZZ'
+
+route:
+  receiver: 'slack-notifications'
+  group_by: ['cluster', 'alertname']
+</code></pre>
+<p>This configuration ensures that alerts are grouped by cluster and sent to the same Slack channel, while still making it possible to filter based on cluster name.</p>
+<h6>Labeling Best Practices</h6>
+<ul>
+<li>Include a <code>cluster</code> label in every alert to identify its origin.</li>
+<li>Ensure consistent severity levels (<code>critical</code>, <code>warning</code>, etc.) across clusters.</li>
+<li>Use <code>group_by</code> in routes to avoid duplication.</li>
+</ul>
+<h6>Security Considerations</h6>
+<ul>
+<li>Secure communication between clusters and central Alertmanager with TLS.</li>
+<li>Restrict network access to Alertmanager endpoints.</li>
+<li>Rotate API keys for integrations regularly.</li>
+</ul>
+<h6>Conclusion</h6>
+<p>With the right architecture and configuration, Alertmanager can serve as a central pillar of alerting in multi-cluster Kubernetes environments, improving visibility, reducing noise, and ensuring timely incident response.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+</body>
+</html>

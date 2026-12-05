@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Area charts</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What are area charts? How to implement them in python?" name="description">
+<meta content="alexis carbillet, carbillet, data visualization, python, Area charts" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What are area charts?" property="og:title">
+<meta content="What are area charts? How to implement them in python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Viz/Temporal/area.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#advanced">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Area charts</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Area charts are a type of graph that visually represents quantitative data over a continuous interval or time period. They are similar to line graphs but have the area beneath the line filled with color or shading. The resulting shape formed by the line and the filled area creates a visual depiction of the cumulative values or proportions of the data.</p>
+<p>In an area chart, the horizontal axis represents the independent variable, such as time, while the vertical axis represents the dependent variable, typically a numeric value. The data points are plotted on the graph, and the area between the line connecting these points and the horizontal axis is filled.</p>
+<p>Area charts are useful for showing the overall trend and the magnitude of a dataset over time or a continuous scale. They are particularly effective for displaying cumulative data, such as tracking the total sales of a product over a period, as the filled area emphasizes the accumulation of values.</p>
+<p>By comparing the areas between different lines or multiple data series on the same chart, you can observe the relative proportions and trends between different categories or variables. Area charts are especially helpful for identifying patterns, fluctuations, and changes in data over time.</p>
+<p>It's worth noting that while area charts are excellent for displaying cumulative or aggregated data, they may not be suitable for precise comparisons between individual data points or for displaying individual data values. In such cases, other chart types like line graphs or bar charts may be more appropriate.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code><p>
+			import matplotlib.pyplot as plt
+
+			# Sample data
+			years = [2010, 2011, 2012, 2013, 2014, 2015]
+			data_series1 = [4, 6, 8, 5, 7, 9]
+			data_series2 = [2, 5, 3, 6, 4, 7]
+
+			# Plotting the area chart
+			plt.figure(figsize=(8, 6))  # Adjust the figure size as needed
+			plt.stackplot(years, data_series1, data_series2, labels=['Series 1', 'Series 2'], alpha=0.5)
+			plt.xlabel('Year')
+			plt.ylabel('Data Value')
+			plt.title('Example Area Chart')
+			plt.legend(loc='upper left')
+
+			# Display the chart
+			plt.show()
+			</p></code></pre>
+<p>In this example, we have two data series represented by data_series1 and data_series2 corresponding to the years [2010, 2011, 2012, 2013, 2014, 2015]. The stackplot() function from Matplotlib is used to create the area chart, where the years array is used for the x-axis and the data series arrays are used for the y-axis.</p>
+<p>The stackplot() function stacks the areas for each data series on top of each other, creating the filled areas. The labels parameter is used to provide labels for each data series, and alpha determines the transparency of the areas.</p>
+<p>Additional functions like xlabel(), ylabel(), and title() are used to set the labels and title for the chart. Finally, legend() is used to display a legend indicating the labels for each data series.</p>
+<p>Running this code will generate an area chart displaying the two data series over time, with the filled areas representing the cumulative values of the data.</p>
+<img alt="area chart result" class="center" src="../../../img/vis/area.png">
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

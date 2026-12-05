@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Box plot</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What are box plots? How to implement them in python?" name="description">
+<meta content="alexis carbillet, carbillet, data visualization, python, box plot" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What are box plots?" property="og:title">
+<meta content="What are box plots? How to implement them in python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Viz/Distribution/boxplot.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#advanced">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Box plot</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>A box plot, also known as a box-and-whisker plot, is a statistical visualization tool that provides a summary of a dataset's distribution. It displays key descriptive statistics and highlights the spread and skewness of the data. </p>
+<p>Here's a breakdown of the components of a box plot:</p>
+<p>1. <b>Median</b>: The box plot includes a line or a dot inside a box, which represents the median of the dataset. The median is the value that divides the data into two equal halves, with 50% of the data points below it and 50% above it.</p>
+<p>2. <b>Quartiles</b>: The box itself spans the interquartile range (IQR), which is the middle 50% of the data. The lower edge of the box corresponds to the first quartile (Q1), which marks the 25th percentile of the data. The upper edge of the box corresponds to the third quartile (Q3), marking the 75th percentile.</p>
+<p>3. <b>Whiskers</b>: The whiskers extend from the box to indicate the range of the data. By default, the whiskers extend to a length of 1.5 times the IQR. However, they can vary depending on the specific implementation or the presence of outliers. Outliers, which are data points located outside the whiskers, are typically plotted as individual points.</p>
+<p>4. <b>Minimum and Maximum</b>: The endpoints of the whiskers represent the minimum and maximum values within the dataset that fall within the acceptable range (1.5 times the IQR by default).</p>
+<p>Box plots provide a concise and visual representation of the data distribution, showing the central tendency (median) and the spread (IQR and whiskers) of the dataset. They are useful for identifying outliers, comparing distributions, and detecting skewness. Box plots are commonly used in statistical analysis, exploratory data analysis, and data presentations.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code><p>
+      import matplotlib.pyplot as plt
+      import numpy as np
+      
+      # Generate some random data
+      np.random.seed(1)
+      data = np.random.normal(loc=0, scale=1, size=100)
+      
+      # Create a box plot
+      plt.boxplot(data)
+      
+      # Add a title and labels
+      plt.title("Box Plot Example")
+      plt.xlabel("Data")
+      plt.ylabel("Values")
+      
+      # Display the plot
+      plt.show()
+			</p></code></pre>
+<p>In this example, we first import the necessary libraries, matplotlib and numpy. Then, we generate some random data using np.random.normal() to simulate a dataset. Next, we create the box plot using plt.boxplot(data), where data is the array containing the data points.</p>
+<p>We add a title to the plot using plt.title(), and labels for the x-axis and y-axis using plt.xlabel() and plt.ylabel(), respectively.</p>
+<p>Finally, we display the plot using plt.show(). Running this code will show a box plot representing the distribution of the randomly generated data.</p>
+<img alt="box plot result" class="center" src="../../../img/vis/box.png">
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

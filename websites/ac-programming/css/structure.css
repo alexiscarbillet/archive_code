@@ -1,0 +1,608 @@
+/* ---------- General ----------------- */
+body {
+  overflow-x: hidden;
+  font-family: 'Roboto Slab', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+p {
+  line-height: 1.75;
+}
+
+a {
+  color: #5e4da5;
+}
+
+a:hover {
+  color: #5e4da5;
+}
+
+.text-primary {
+  color: #69b3a2 !important;
+}
+
+code {
+  background-color: #eee;
+  border: 1px solid #999;
+  display: block;
+  padding: 20px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 695;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section {
+  padding: 100px 0;
+}
+
+section h2.section-heading {
+  font-size: 32px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+section h3.section-subheading {
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 45px;
+  line-height: 40px;
+  margin-right: 20%;
+  margin-left: 20%;
+  text-transform: none;
+  font-family: 'Droid Serif', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section h3.section-subheading-android {
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 15px;
+  line-height: 40px;
+  margin-right: 20%;
+  margin-left: 20%;
+  text-transform: none;
+  font-family: 'Droid Serif', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section li.section-subheading {
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 45px;
+  line-height: 40px;
+  margin-right: 20%;
+  margin-left: 20%;
+  text-transform: none;
+  font-family: 'Droid Serif', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+@media (min-width: 768px) {
+  section {
+    padding: 150px 0;
+  }
+}
+
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
+
+
+::-moz-selection {
+  background: #aa6da8;
+  text-shadow: none;
+}
+
+::selection {
+  background: #aa6da8;
+  text-shadow: none;
+}
+
+#advanced ::-moz-selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#advanced ::selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#coding ::-moz-selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#coding ::selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#android ::-moz-selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#android ::selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#cloud ::-moz-selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#cloud ::selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#contact ::-moz-selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+#contact ::selection {
+  background: #69b3a2;
+  text-shadow: none;
+}
+
+img::selection {
+  background: transparent;
+}
+
+img::-moz-selection {
+  background: transparent;
+}
+
+#mainNav {
+  background-color: white;
+}
+
+#mainNav .navbar-toggler {
+  font-size: 10px;
+  right: 0;
+  padding: 13px;
+  text-transform: uppercase;
+  color: white;
+  border: 0;
+  background-color: #5e4da5;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+
+
+
+/* Color of the TEXT of the menu top right*/
+#mainNav .navbar-nav .nav-item .nav-link {
+  font-size: 80%;
+  font-weight: 400;
+  padding: 0.75em 0;
+  letter-spacing: 1px;
+  color: black;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+}
+
+#mainNav .navbar-nav .nav-item .nav-link.active, #mainNav .navbar-nav .nav-item .nav-link:hover .navbar-brand:hover{
+  color: #5e4da5;
+  background-color: white;
+  border-bottom: 5px solid #5e4da5;
+}
+
+
+
+@media (min-width: 992px) {
+  #mainNav {
+    padding-top: 25px;
+    padding-bottom: 25px;
+    -webkit-transition: padding-top 0.3s, padding-bottom 0.3s;
+    -moz-transition: padding-top 0.3s, padding-bottom 0.3s;
+    transition: padding-top 0.3s, padding-bottom 0.3s;
+    background-color: transparent;
+  }
+  #mainNav .navbar-brand {
+    font-size: 1.75em;
+    -webkit-transition: all 0.3s;
+    -moz-transition: all 0.3s;
+    transition: all 0.3s;
+  }
+  #mainNav .navbar-nav .nav-item .nav-link {
+    padding: 1.1em 1em !important;
+  }
+  #mainNav.navbar-shrink {
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: white;
+  }
+
+  #mainNav.navbar-shrink .navbar-brand {
+    font-size: 1.25em;
+    padding: 12px 0;
+  }
+}
+
+.masthead {
+  text-align: center;
+  color: black;
+  position: relative;
+  overflow: hidden;
+}
+
+
+header.masthead .intro-text {
+  padding-bottom: 150px;
+  padding-top: 50px;
+}
+
+header.masthead .intro-text .intro-lead-in {
+  font-size: 14px;
+  font-style: italic;
+  line-height: 22px;
+  margin-bottom: 25px;
+  font-family: 'Droid Serif', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+header.masthead .intro-download {
+  font-size: 14px;
+  font-style: italic;
+  line-height: 22px;
+  margin-bottom: 25px;
+  padding-top: 100px;
+  font-family: 'Droid Serif', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: grey;
+}
+
+@media (min-width: 768px) {
+  header.masthead .intro-text {
+    padding-bottom: 100px;
+  }
+  header.masthead .intro-text .intro-lead-in {
+    font-size: 16px;
+    font-style: italic;
+    color: black;
+    line-height: 40px;
+    margin-bottom: 25px;
+    margin-right: 20%;
+    margin-left: 20%;
+    font-family: 'Droid Serif', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  header.masthead .intro-text .intro-heading {
+    font-size: 75px;
+    font-weight: 700;
+    line-height: 75px;
+    margin-bottom: 50px;
+    font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+}
+
+.team-member {
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.team-member img {
+  width: 225px;
+  height: 225px;
+  border: 7px solid #5e4da5;
+}
+
+header.masthead img {
+  width: 225px;
+  height: 225px;
+  border: 7px solid #5e4da5;
+}
+
+.team-member h4 {
+  margin-top: 25px;
+  margin-bottom: 0;
+  text-transform: none;
+}
+
+.team-member p {
+  margin-top: 0;
+}
+
+
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before {
+  content: "";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "";
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+
+section#coding .btn-perso {
+  background-color: #5e4da5;
+  color: #fff;
+}
+
+section#db .btn-perso {
+  background-color: #69b3a2;
+}
+
+section#advanced .btn-perso {
+  background-color: #5e4da5;
+  color: #fff;
+}
+
+section#sys .btn-perso {
+  background-color: #69b3a2;
+}
+
+section#cyber .btn-perso {
+  background-color: #69b3a2;
+}
+
+section#cloud .btn-perso {
+  background-color: #5e4da5;
+  color: #fff;
+}
+
+.btn-perso.selected {
+  border: 2px solid rgb(182, 19, 19); /* Adjust the thickness and color as needed */
+}
+
+section#contact .section-heading {
+  color: #fff;
+}
+
+
+section#contact .form-group input.form-control {
+  height: auto;
+}
+
+section#contact .form-group textarea.form-control {
+  height: 248px;
+}
+
+section#contact .form-control:focus {
+  border-color: #5e4da5;
+  box-shadow: none;
+}
+
+section#contact {
+  background-color: #212529;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+section#contact .form-group {
+  margin-bottom: 25px;
+}
+
+section#contact .form-group input,
+section#contact .form-group textarea {
+  padding: 20px;
+}
+
+section#contact .form-group input.form-control {
+  height: auto;
+}
+
+section#contact .form-group textarea.form-control {
+  height: 248px;
+}
+
+section#contact .form-control:focus {
+  border-color: #5e4da5;
+  box-shadow: none;
+}
+
+section#contact ::-webkit-input-placeholder {
+  font-weight: 700;
+  color: #5e4da5;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section#contact :-moz-placeholder {
+  font-weight: 700;
+  color: #5e4da5;
+  /* Firefox 18- */
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section#contact ::-moz-placeholder {
+  font-weight: 700;
+  color: #5e4da5;
+  /* Firefox 19+ */
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section#contact :-ms-input-placeholder {
+  font-weight: 700;
+  color: #5e4da5;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section#footer {
+  text-align: center;
+}
+
+footer span.copyright {
+  font-size: 90%;
+  line-height: 40px;
+  text-transform: none;
+  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+section#footer .object {
+  display: inline; /* Set it to display inline */
+  margin: 0; /* Reset any margin */
+  padding: 0; /* Reset any padding */
+  border: none; /* Remove any border */
+  font-size: inherit; /* Inherit font size from the parent */
+  color: inherit; /* Inherit color from the parent */
+  /* Add other styling properties as needed */
+}
+
+ul.social-buttons {
+  margin-bottom: 0;
+}
+
+ul.social-buttons li a {
+  font-size: 20px;
+  line-height: 40px;
+  display: block;
+  width: 40px;
+  height: 40px;
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  transition: all 0.3s;
+  color: white;
+  border-radius: 100%;
+  outline: none;
+  background-color: #212529;
+}
+
+ul.social-buttons li a:active, ul.social-buttons li a:focus, ul.social-buttons li a:hover {
+  background-color: #5e4da5;
+}
+
+/* Ensure that the list items are aligned properly */
+.centered-list, 
+.sub-centered-list, 
+.sub-sub-centered-list, 
+.sub-sub-sub-centered-list {
+  list-style-type: none; /* Remove default list bullets */
+  padding-left: 0; /* Remove default padding */
+  margin: 0; /* Remove default margin */
+}
+
+/* Ensure that nested lists are indented */
+.sub-centered-list, 
+.sub-sub-centered-list, 
+.sub-sub-sub-centered-list {
+  padding-left: 20px; /* Adjust indentation for nested lists */
+}
+
+/* Basic styling for list items */
+.centered-list-item, 
+.sub-centered-list-item, 
+.sub-sub-centered-list-item, 
+.sub-sub-sub-centered-list-item, 
+.sub-sub-sub-sub-centered-list-item {
+  cursor: pointer; /* Pointer cursor on clickable items */
+  user-select: none; /* Prevent text selection */
+}
+
+/* Hide nested lists initially */
+.hidden {
+  display: none;
+}
+
+/* Optionally, add some visual styling to indicate clickable items */
+.centered-list-item:hover, 
+.sub-centered-list-item:hover, 
+.sub-sub-centered-list-item:hover, 
+.sub-sub-sub-centered-list-item:hover, 
+.sub-sub-sub-sub-centered-list-item:hover {
+  text-decoration: underline; /* Underline on hover */
+}
+
+/* Optional: Add some spacing between items */
+.centered-list-item, 
+.sub-centered-list-item, 
+.sub-sub-centered-list-item, 
+.sub-sub-sub-centered-list-item, 
+.sub-sub-sub-sub-centered-list-item {
+  margin-bottom: 5px; /* Space between items */
+}
+
+.centered-list-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Style for the list */
+.centered-list {
+  list-style: none;
+  padding: 0;
+}
+
+/* Style for list items */
+.centered-list-item {
+  text-align: left; /* Change to "right" for right-aligned items or "center" for center-aligned items */
+  margin-bottom: 5px; /* Adjust spacing between items as needed */
+}
+
+/* Style for list items */
+.sub-centered-list-item {
+  text-align: left; /* Change to "right" for right-aligned items or "center" for center-aligned items */
+  margin-bottom: 5px; /* Adjust spacing between items as needed */
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 900px;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+}
+th {
+  background-color: #f4f4f4;
+}
+tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------- */

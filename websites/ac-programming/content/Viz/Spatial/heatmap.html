@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Heatmaps (geographical)</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What are heatmaps? How to implement them in python?" name="description">
+<meta content="alexis carbillet, carbillet, data visualization, python, Heatmaps" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What are heatmaps?" property="og:title">
+<meta content="What are heatmaps? How to implement them in python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Viz/Spatial/heatmap.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#advanced">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Heatmaps (geographical)</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Heatmaps (geographical), also known as density maps, are a type of data visualization that represent the density or intensity of a particular phenomenon or data variable across a geographic area. They use colors or shading to indicate the relative concentration or distribution of the data values within a given region.</p>
+<p>In a heatmap, each area or region on a map is divided into smaller units, such as grid cells or polygons. The color or shading of each unit corresponds to the magnitude or density of the data being visualized. Higher values or densities are typically represented by warmer colors like red or orange, while lower values or densities are represented by cooler colors like blue or green.</p>
+<p>Heatmaps can be used to display a wide range of information. For example, they can depict population density, crime rates, average temperature, air pollution levels, or any other variable that can be measured and associated with a geographic location.</p>
+<p>Heatmaps are effective in revealing patterns, clusters, and variations in the data across the geographical area. They allow viewers to quickly identify areas of high or low concentration and observe spatial trends or correlations. By using colors to represent data intensity, heatmaps make it easier to understand complex geographic patterns and make informed decisions based on the visualized information.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code><p>
+			import matplotlib.pyplot as plt
+			import numpy as np
+
+			# Generate random data for demonstration
+			# Replace this with your actual data
+			data = np.random.rand(10, 10)  # Example: 10x10 grid
+
+			# Create a heatmap
+			plt.imshow(data, cmap='hot', interpolation='nearest')
+
+			# Add a colorbar for reference
+			plt.colorbar()
+
+			# Set x and y axis labels (optional)
+			plt.xlabel('X-axis')
+			plt.ylabel('Y-axis')
+
+			# Set a title for the heatmap
+			plt.title('Geographical Heatmap')
+
+			# Display the heatmap
+			plt.show()
+			</p></code></pre>
+<p>In this example, we first import the necessary libraries, matplotlib and numpy. Then, we generate a random 10x10 grid of data using np.random.rand(10, 10). You would replace this line with your actual data.</p>
+<p>Next, we use plt.imshow() to create the heatmap. We specify the colormap (cmap) as 'hot', which ranges from dark (low values) to light (high values). The interpolation parameter determines how the colors are interpolated between the data points.</p>
+<p>We add a colorbar using plt.colorbar() to provide a visual reference for the data values. Optionally, you can set x and y axis labels using plt.xlabel() and plt.ylabel(). Finally, we set a title for the heatmap using plt.title().</p>
+<p>Finally, we display the heatmap using plt.show().</p>
+<img alt="heatmap result" class="center" src="../../../img/vis/hms.png">
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

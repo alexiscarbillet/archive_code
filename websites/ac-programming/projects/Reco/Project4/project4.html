@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Book recommender</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="How to recommend books with python?" name="description">
+<meta content="alexis carbillet, carbillet, recommendation system, python" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Book recommender" property="og:title">
+<meta content="How to recommend books with python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/Reco/Project4/project4.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#rs">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Book recommender</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>In this example, I'll use a dataset from Kaggle that contains book ratings from the "Book-Crossings" dataset. This dataset includes user ratings for books.</p>
+<ul>
+<li>Download the dataset: You can download the dataset from Kaggle. The dataset is available at this link: <a href="https://www.kaggle.com/arashnic/book-recommendation-dataset">Book-Crossings Dataset on Kaggle</a>. You'll need to create a Kaggle account and accept the dataset's terms and conditions to access it.</li>
+<li>Run this code:</li>
+<pre><code>import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('Ratings.csv', sep=',', error_bad_lines=False, encoding='latin-1')
+
+# Rename columns for clarity
+data.columns = ['user_id', 'book_id', 'rating']
+
+# Display the first few rows of the dataset
+print(data.head())
+
+# Keep only the first 1000 rows
+data = data.head(1000)
+
+user_item_matrix = data.pivot(index='user_id', columns='book_id', values='rating')
+user_item_matrix = user_item_matrix.fillna(0)
+
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Calculate user-user similarity matrix
+user_similarity = cosine_similarity(user_item_matrix)
+
+# Create a DataFrame from the similarity matrix
+user_similarity_df = pd.DataFrame(user_similarity, index=user_item_matrix.index, columns=user_item_matrix.index)
+
+# Function to get book recommendations for a given user
+def get_book_recommendations(user_id, num_recommendations=5):
+    # Get the user's similarity scores with other users
+    user_similarities = user_similarity_df[user_id]
+
+    # Get books that the user has not rated
+    user_rated_books = user_item_matrix.loc[user_id]
+    unrated_books = user_rated_books[user_rated_books == 0].index
+
+    # Calculate the weighted sum of ratings for unrated books
+    book_scores = user_item_matrix.T.dot(user_similarities)
+    book_scores = book_scores[unrated_books]
+
+    # Sort the books by score and get top recommendations
+    top_recommendations = book_scores.sort_values(ascending=False).head(num_recommendations)
+
+    return top_recommendations
+
+# Get book recommendations for a user (e.g., user_id=276726)
+user_id = 276726
+recommendations = get_book_recommendations(user_id)
+print("Top 5 Book Recommendations for User", user_id)
+print(recommendations)</code></pre>
+</ul>
+<p>results:</p>
+<pre><code>   user_id     book_id  rating
+0   276725  034545104X       0
+1   276726  0155061224       5
+2   276727  0446520802       0
+3   276729  052165615X       3
+4   276729  0521795028       6
+
+Top 5 Book Recommendations for User 276726
+book_id
+000225669X    0.0
+3426671298    0.0
+3426702266    0.0
+342677609X    0.0
+3440054594    0.0
+dtype: float64</code></pre>
+<p>In this example, we first load and preprocess the Book-Crossings dataset, create a user-item matrix, and then use cosine similarity to calculate user-user similarity scores. Finally, we provide book recommendations for a specific user based on their similarity to other users.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

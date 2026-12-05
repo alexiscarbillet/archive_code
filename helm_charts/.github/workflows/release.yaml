@@ -1,0 +1,71 @@
+name: Release Helm Charts
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout repo
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2️⃣ Set up Helm
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.15.2
+
+      # 3️⃣ Update dependencies for all charts
+      - name: Update chart dependencies
+        run: |
+          for chart in charts/*; do
+            if [ -f "$chart/Chart.yaml" ]; then
+              echo "Updating dependencies for $chart..."
+              helm dependency update "$chart"
+            fi
+          done
+
+      # 4️⃣ Package all charts
+      - name: Package all charts
+        run: |
+          mkdir -p repo
+          for chart in charts/*; do
+            if [ -f "$chart/Chart.yaml" ]; then
+              echo "Packaging $chart..."
+              helm package "$chart" -d repo
+            fi
+          done
+          echo "Files in repo after packaging:"
+          ls -l repo/
+
+      # 5️⃣ Fail if no charts were packaged
+      - name: Check packaged charts
+        run: |
+          if [ -z "$(ls -A repo/*.tgz 2>/dev/null)" ]; then
+            echo "ERROR: No charts were packaged!"
+            exit 1
+          fi
+
+      # 6️⃣ Generate Helm repo index
+      - name: Generate Helm repo index
+        run: |
+          helm repo index repo --url https://alexiscarbillet.github.io/helm-charts
+          echo "index.yaml generated:"
+          cat repo/index.yaml
+
+      # 7️⃣ Publish to GitHub Pages
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: repo
+          force_orphan: true

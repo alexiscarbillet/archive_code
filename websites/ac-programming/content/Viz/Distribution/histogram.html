@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Histogram</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What are histograms? How to implement them in python?" name="description">
+<meta content="alexis carbillet, carbillet, data visualization, python, Histogram" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What are histograms?" property="og:title">
+<meta content="What are histograms? How to implement them in python?" property="og:description">
+<meta content="website" og:type" property="og:url">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#advanced">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Histogram</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>A histogram chart is a graphical representation of data that displays the distribution of a continuous variable. It divides the range of values into a set of intervals, or "bins," and shows the frequency or count of data points falling into each bin. Histograms are especially useful for understanding the shape, central tendency, and spread of a dataset.</p>
+<p>Here's how a histogram is created:</p>
+<p>1. <b>Data Binning</b>: The range of values for the variable of interest is divided into equal-sized intervals or bins. The number of bins can vary, but it's typically chosen based on the dataset size and the desired level of detail.</p>
+<p>2. <b>Frequency Count</b>: The number of data points that fall into each bin is calculated. This is often represented on the vertical axis of the histogram.</p>
+<p>3. <b>Bar Representation</b>: Rectangular bars are drawn on the graph, with the width representing the bin's range and the height indicating the frequency or count of data points within that bin.</p>
+<p>4. <b>No Gaps</b>: The bars in a histogram are typically drawn adjacent to each other, without any gaps, as the variable is continuous and there is no natural separation between adjacent bins.</p>
+<p>Histograms allow you to visualize the distribution of data and identify patterns such as peaks, gaps, and skewness. They provide insights into the spread (variance), central tendency (mean, median), and presence of outliers within a dataset. The shape of the histogram can take various forms, such as normal (bell-shaped), skewed, bimodal (having two peaks), or uniform.</p>
+<p>Histograms are commonly used in fields like statistics, data analysis, and data science to explore and understand the characteristics of a dataset and to make informed decisions based on its distribution.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code><p>
+        import matplotlib.pyplot as plt
+        import numpy as np
+        
+        # Generate a random dataset
+        data = np.random.randn(1000)
+        
+        # Create the histogram
+        plt.hist(data, bins=30, edgecolor='black')
+        
+        # Set labels and title
+        plt.xlabel('Value')
+        plt.ylabel('Frequency')
+        plt.title('Histogram of Random Data')
+        
+        # Display the histogram
+        plt.show()
+			</p></code></pre>
+<p>In this example, we first import the necessary libraries: matplotlib for creating the plot and numpy for generating random data. We generate a random dataset of 1000 data points using np.random.randn().</p>
+<p>We then create the histogram using the plt.hist() function. The data array is passed as the input, and we specify the number of bins using the bins parameter (in this case, 30 bins). The edgecolor parameter is set to 'black' to add black borders to the bars for better visibility.</p>
+<p>We set the x-axis label using plt.xlabel(), the y-axis label using plt.ylabel(), and give the histogram a title using plt.title().</p>
+<p>Finally, we display the histogram using plt.show(), which will open a separate window showing the resulting plot.</p>
+<img alt="Histogram result" class="center" src="../../../img/vis/histo.png">
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

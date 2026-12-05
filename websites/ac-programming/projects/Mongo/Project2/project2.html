@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Python API</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="How to create a python API that use a mongodb database?" name="description">
+<meta content="alexis carbillet, carbillet, mongodb, python" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Python API" property="og:title">
+<meta content="How to create a python API that use a mongodb database?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/projects/Mongo/Project2/project2.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#db">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Project</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>To create a Python API based on a MongoDB database, you can use a web framework like Flask or Django to handle HTTP requests and MongoDB drivers to interact with the database. Here, I'll provide you with a basic example using Flask and the PyMongo driver to build a simple RESTful API for your data. In our case, we use this data:</p>
+<pre><code>[
+  { "_id" : 8752, "title" : "Divine Comedy", "author" : "Dante", "copies" : 1 },
+  { "_id" : 7000, "title" : "The Odyssey", "author" : "Homer", "copies" : 10 },
+  { "_id" : 7020, "title" : "Iliad", "author" : "Homer", "copies" : 10 },
+  { "_id" : 8645, "title" : "Eclogues", "author" : "Dante", "copies" : 2 },
+  { "_id" : 8751, "title" : "The Banquet", "author" : "Dante", "copies" : 2 }
+]</code></pre>
+<ul>
+<li><b>Create a Flask App</b>:</li>
+<p>Create a Python script (e.g., "app.py") and import the necessary libraries:</p>
+<pre><code>from flask import Flask, jsonify, request
+from pymongo import MongoClient
+
+app = Flask(__name__)
+
+# Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")  # Replace with your MongoDB connection string
+db = client["your_database_name"]  # Replace with your database name
+collection = db["your_collection_name"]  # Replace with your collection name</code></pre>
+<li><b>Define API Endpoints</b>:</li>
+<p>Define endpoints for retrieving all books and for retrieving a book by its ID:</p>
+<pre><code>@app.route('/books', methods=['GET'])
+def get_books():
+    books = list(collection.find({}, {'_id': 0}))
+    return jsonify(books)
+
+@app.route('/books/<int:book_id>', methods=['GET'])
+def get_book(book_id):
+    book = collection.find_one({'_id': book_id}, {'_id': 0})
+    if book:
+        return jsonify(book)
+    else:
+        return jsonify({"error": "Book not found"}), 404</int:book_id></code></pre>
+<li><b>Run the Flask App</b>:</li>
+<p>Add the following lines at the bottom of your script to run the Flask app:</p>
+<pre><code>if __name__ == '__main__':
+  app.run(debug=True)</code></pre>
+<li><b>Start the API</b>:</li>
+<p>Run your Python script ("app.py") to start the Flask web server.</p>
+<pre><code>python app.py</code></pre>
+</ul>
+<p>Your API should now be running locally, and you can access it using URLs like "http://localhost:5000/books" to get all books or "http://localhost:5000/books/8752" to get a specific book by its ID.</p>
+<p>This is a simple example to get you started. Depending on your requirements, you can expand the API to support more CRUD operations, authentication, validation, and additional features. Additionally, you can deploy the API to a production server for public access once you're satisfied with its functionality.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

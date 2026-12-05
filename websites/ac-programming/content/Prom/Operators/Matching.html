@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Prometheus Matching Operators</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Matching operators in prometheus" name="description">
+<meta content="alexis carbillet, carbillet, prom, prometheus, Prometheus Matching Operators, matching" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Matching operators in prometheus" property="og:title">
+<meta content="Matching operators in prometheus" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Prom/Operators/Matching.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Examples</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#db">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Prometheus Matching Operators</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Prometheus, an open-source monitoring and alerting system, provides several matching operators to filter and aggregate time series data. These operators are used in Prometheus's query language, PromQL (Prometheus Query Language), to define the selection criteria for metrics. Here are the commonly used matching operators in Prometheus:</p>
+<p>1. <b>Equality</b> (=): Matches time series with labels that have the exact specified value.</p>
+<p>2. <b>Inequality</b> (!=): Matches time series with labels that do not have the specified value.</p>
+<p>3. <b>Regular expression</b> (=~): Matches time series with labels that match the specified regular expression.</p>
+<p>4. <b>Negated regular expression</b> (!~): Matches time series with labels that do not match the specified regular expression.</p>
+<p>5. <b>Set membership</b> ({labelname}): Matches time series that have a specific label name, regardless of its value.</p>
+<p>6. <b>Range matching</b> ({labelname="value1"-"value2"}): Matches time series with labels that have values falling within the specified range.</p>
+<p>7. <b>Aggregation</b> (sum, avg, min, max, etc.): Allows aggregating multiple time series into a single result using various aggregation functions.</p>
+<p>These operators can be combined to create complex queries for selecting, filtering, and aggregating time series data in Prometheus. They provide flexibility in defining the desired metrics and conditions to monitor and analyze your system.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Examples</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Here are examples for each of the matching operators in Prometheus:</p>
+<p>1. <b>Equality</b> (=):</p>
+<p><pre><code>http_requests_total{method="GET"}</code></pre>It matches the time series with the label "method" having the value "GET". This example selects all the time series representing HTTP GET requests.</p>
+<p>2. <b>Inequality</b> (!=):</p>
+<p><pre><code>http_requests_total{status!="200"}</code></pre>It matches the time series with the label "status" not equal to "200". This example selects all the time series representing HTTP requests with a status other than 200.</p>
+<p>3. <b>Regular expression</b> (=~):</p>
+<p><pre><code>http_requests_total{path=~"/api/v[0-9]+/.*"}</code></pre>It matches the time series with the label "path" matching the regular expression "/api/v[0-9]+/.*". This example selects all the time series representing HTTP requests with paths starting with "/api/v" followed by a version number.</p>
+<p>4. <b>Negated regular expression</b> (!~):</p>
+<p><pre><code>http_requests_total{path!~"/admin/.*"}</code></pre>It matches the time series with the label "path" not matching the regular expression "/admin/.*". This example selects all the time series representing HTTP requests excluding those with paths starting with "/admin/".</p>
+<p>5. <b>Set membership</b> ({labelname}):</p>
+<p><pre><code>{job="prometheus",instance="localhost:9090"}</code></pre>It matches the time series with the labels "job" and "instance" having the specified values. This example selects all the time series belonging to the Prometheus server running on localhost:9090.</p>
+<p>6. <b>Range matching</b> ({labelname="value1"-"value2"}):</p>
+<p><pre><code>http_requests_total{response_time="0.1-1.0"}</code></pre>It matches the time series with the label "response_time" falling within the range from 0.1 to 1.0. This example selects all the time series representing HTTP requests with response times between 0.1 and 1.0 seconds.</p>
+<p>7. <b>Aggregation</b> (sum, avg, min, max, etc.):</p>
+<p><pre><code>sum(http_requests_total) by (job)</code></pre>It aggregates all the time series representing HTTP requests, summing them up based on the "job" label. This example calculates the total number of HTTP requests per job.</p>
+<p>These examples illustrate how each matching operator can be used in PromQL queries to filter and aggregate time series data in Prometheus.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

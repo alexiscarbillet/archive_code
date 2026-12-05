@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Immutable Logs: Why Blockchain Is Great for Audit Trails</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Immutable Logs: Why Blockchain Is Great for Audit Trails" name="description">
+<meta content="alexis carbillet, carbillet, blockchain, go" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Alexis Carbillet" property="og:title">
+<meta content="Immutable Logs: Why Blockchain Is Great for Audit Trails" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/blockchain/articles/article6.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#go">Go Example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#cyber">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Immutable Logs: Why Blockchain Is Great for Audit Trails</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>If you've ever dealt with compliance, security, or data integrity, you've probably heard this phrase: &ldquo;We need a tamper-proof audit trail.&rdquo;</p>
+<p>That&rsquo;s where blockchain shines.</p>
+<p>In this article, we&rsquo;ll:</p>
+<ul>
+<li>Explain what makes blockchain logs immutable</li>
+<li>Show how blockchain can power audit trails</li>
+<li>Build a Go implementation of an immutable logging system using blockchain concepts</li>
+</ul>
+<h6>What&rsquo;s an Audit Trail?</h6>
+<p>An audit trail is a chronological record of events or operations in a system:</p>
+<ul>
+<li>A user logs in</li>
+<li>A document is accessed</li>
+<li>A transaction is approved</li>
+</ul>
+<p>It must be:</p>
+<ul>
+<li>Chronological (ordered)</li>
+<li>Tamper-evident (you can tell if it&rsquo;s changed)</li>
+<li>Persistent (can&rsquo;t be deleted silently)</li>
+</ul>
+<p>Traditional systems use databases with timestamps &mdash; but malicious actors can modify logs if they gain access. Enter blockchain.</p>
+<h6>Blockchain: A Natural Fit for Logging</h6>
+<p>Blockchain is:</p>
+<ul>
+<li>Append-only: Data is added, never deleted</li>
+<li>Cryptographically linked: Each record includes a hash of the previous one</li>
+<li>Distributed (optionally): Can be stored across many machines</li>
+</ul>
+<p>Key Insight: If you change one record, it breaks the entire chain.</p>
+<h6>Idea: A Blockchain-Based Logger</h6>
+<p>We'll create a system where every log entry is a block:</p>
+<ul>
+<li>It stores an event message, timestamp, and its hash</li>
+<li>Each block points to the hash of the previous one</li>
+<li>Any change to a block will invalidate all that follow</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== GO SECTION ============================ -->
+<section class="bg-light" id="go">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Go example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code>package main
+
+import (
+  "crypto/sha256"
+  "encoding/hex"
+  "fmt"
+  "time"
+)
+
+// A single log entry (block)
+type LogEntry struct {
+  Index     int
+  Timestamp string
+  Event     string
+  PrevHash  string
+  Hash      string
+}
+
+// Generate a SHA-256 hash of the log entry
+func calculateHash(entry LogEntry) string {
+  record := fmt.Sprintf("%d%s%s%s", entry.Index, entry.Timestamp, entry.Event, entry.PrevHash)
+  hash := sha256.Sum256([]byte(record))
+  return hex.EncodeToString(hash[:])
+}
+
+// Add a new entry to the log
+func addLogEntry(event string, chain []LogEntry) []LogEntry {
+  lastEntry := chain[len(chain)-1]
+  newEntry := LogEntry{
+    Index:     lastEntry.Index + 1,
+    Timestamp: time.Now().Format(time.RFC3339),
+    Event:     event,
+    PrevHash:  lastEntry.Hash,
+  }
+  newEntry.Hash = calculateHash(newEntry)
+  return append(chain, newEntry)
+}
+
+// Create the genesis entry (first log record)
+func createGenesisLog() LogEntry {
+  entry := LogEntry{
+    Index:     0,
+    Timestamp: time.Now().Format(time.RFC3339),
+    Event:     "System initialized",
+    PrevHash:  "",
+  }
+  entry.Hash = calculateHash(entry)
+  return entry
+}
+
+// Validate the chain to detect tampering
+func isValidLogChain(chain []LogEntry) bool {
+  for i := 1; i &lt; len(chain); i++ {
+    prev := chain[i-1]
+    curr := chain[i]
+
+    if curr.PrevHash != prev.Hash {
+      return false
+    }
+    if calculateHash(curr) != curr.Hash {
+      return false
+    }
+  }
+  return true
+}
+
+func printChain(chain []LogEntry) {
+  for _, entry := range chain {
+    fmt.Printf("Index: %d | Time: %s | Event: %s | Hash: %s\n", entry.Index, entry.Timestamp, entry.Event, entry.Hash)
+  }
+}
+
+func main() {
+  // Start the log chain
+  logChain := []LogEntry{createGenesisLog()}
+
+  // Simulate some events
+  logChain = addLogEntry("User Alice logged in", logChain)
+  logChain = addLogEntry("Document XYZ accessed", logChain)
+  logChain = addLogEntry("Configuration updated by admin", logChain)
+
+  printChain(logChain)
+
+  // Validate the log
+  if isValidLogChain(logChain) {
+    fmt.Println("\n✅ Audit log is valid and untampered.")
+  } else {
+    fmt.Println("\n❌ Audit log has been tampered with!")
+  }
+}</code></pre>
+<h6>When Would You Use This?</h6>
+<ul>
+<li>Security logs: Who did what and when &mdash; with full integrity.</li>
+<li>Compliance systems: Prove no one has changed a record silently.</li>
+<li>Forensics: Trust that logs are original, especially in breach investigations.</li>
+<li>IoT data logging: Track sensor/device events securely over time.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

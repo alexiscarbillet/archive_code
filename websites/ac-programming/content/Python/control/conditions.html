@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Python Conditions</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="How to use conditions in python?" name="description">
+<meta content="alexis carbillet, carbillet, python, conditions" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Python Conditions" property="og:title">
+<meta content="How to use conditions in python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Python/control/conditions.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#coding">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Conditions</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Conditional statements are a crucial part of programming, allowing you to make decisions and execute different blocks of code based on certain conditions. In Python, "if" statements, "elif" (short for "else if") clauses, and "else" blocks are used for conditional branching. Here's an explanation of how they work:</p>
+<ul>
+<li><b>If Statements</b>:</li>
+<p>An "if" statement is used to execute a block of code only if a specified condition is true.</p>
+<pre><code>temperature = 25
+
+if temperature &gt; 30:
+    print("It's hot outside!")</code></pre>
+<p>In this example, the code inside the "if" block will only run if the temperature is greater than 30.</p>
+<li><b>Elif Clauses</b>:</li>
+<p>The "elif" clause is used to check additional conditions when the previous "if" or "elif" conditions are not met. You can have multiple "elif" clauses after an "if" statement.</p>
+<pre><code>temperature = 25
+
+if temperature &gt; 30:
+    print("It's hot outside!")
+elif temperature &gt; 20:
+    print("It's warm outside.")
+else:
+    print("It's cool outside.")</code></pre>
+<p>Here, the code first checks if the temperature is greater than 30, then checks if it's greater than 20, and finally, if none of the conditions are met, it prints that it's cool outside.</p>
+<li><b>Else Block</b>:</li>
+<p>The "else" block is used to specify a default action when none of the conditions in the "if" or "elif" blocks are met.</p>
+<pre><code>age = 18
+
+if age &lt; 18:
+    print("You're a minor.")
+else:
+    print("You're an adult.")</code></pre>
+<p>In this example, if the "age" is less than 18, the first block will run, and if not, the "else" block will run.</p>
+<li><b>Combining If, Elif, and Else</b>:</li>
+<p>You can use "if", "elif", and "else" together to create complex decision-making structures.</p>
+<pre><code>num = 7
+
+if num &gt; 10:
+    print("Number is greater than 10.")
+elif num &gt; 5:
+    print("Number is greater than 5 but not greater than 10.")
+else:
+    print("Number is 5 or less.")</code></pre>
+</ul>
+<p>Remember that the conditions are evaluated in order, and the first condition that is true will execute its associated block. If no conditions are true and there's no "else" block, nothing will be executed.</p>
+<p>Conditional statements are essential for controlling the flow of your program based on different scenarios and are a fundamental tool in creating dynamic and responsive code.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

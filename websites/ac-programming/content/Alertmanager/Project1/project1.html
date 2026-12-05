@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>What is Prometheus Alertmanager? A Complete Beginner&rsquo;s Guide</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Prometheus, Alertmanager, Prometheus Alertmanager, monitoring, alert routing, DevOps, alert grouping, alert silencing, Kubernetes alerts, infrastructure monitoring" name="description">
+<meta content="A complete beginner&rsquo;s guide to Prometheus Alertmanager. Learn what it is, how it works, key features like alert grouping, silencing, inhibition, and how to set it up." name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What is Prometheus Alertmanager? A Complete Beginner&rsquo;s Guide" property="og:title">
+<meta content="Prometheus, Alertmanager, Prometheus Alertmanager, monitoring, alert routing, DevOps, alert grouping, alert silencing, Kubernetes alerts, infrastructure monitoring" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/Alertmanager/Project1/project1.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#sys">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">What is Prometheus Alertmanager? A Complete Beginner&rsquo;s Guide</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<h2>1. The Role of Alertmanager in the Prometheus Ecosystem</h2>
+<p>Prometheus is an open-source monitoring system known for its pull-based metrics collection. However, Prometheus alone can only evaluate alert rules and mark them as &ldquo;firing.&rdquo;</p>
+<p><strong>Alertmanager</strong> picks up where Prometheus leaves off:</p>
+<ul>
+<li>Receives alerts from Prometheus and other systems</li>
+<li>Manages, groups, and filters alerts</li>
+<li>Routes notifications to the right people via email, Slack, PagerDuty, or webhooks</li>
+</ul>
+<p>Think of Alertmanager as the &ldquo;air traffic controller&rdquo; of your alerts &mdash; making sure every alert reaches the right destination without causing chaos.</p>
+<h2>2. Key Features of Alertmanager</h2>
+<h3>a) Alert Grouping</h3>
+<p>Groups related alerts into a single notification to reduce noise. Example: 50 crashing pods can be summarized into one alert.</p>
+<h3>b) Alert Inhibition</h3>
+<p>Suppresses certain alerts when a higher-priority one is active, reducing redundancy.</p>
+<h3>c) Silencing</h3>
+<p>Temporarily mute alerts during maintenance without changing alert rules.</p>
+<h3>d) Flexible Routing</h3>
+<p>Send alerts to different destinations based on labels such as severity, environment, or service.</p>
+<h2>3. How Alertmanager Works</h2>
+<ol>
+<li>Prometheus fires an alert based on its alert rules.</li>
+<li>Alertmanager receives the alert via HTTP POST.</li>
+<li>Grouping, deduplication, and inhibition rules are applied.</li>
+<li>Routing logic determines where the alert should go.</li>
+<li>Notifications are sent to email, chat, or automation systems.</li>
+</ol>
+<pre>
+flowchart LR
+    A[Prometheus] --&gt;|Firing Alerts| B(Alertmanager)
+    B --&gt; C[Grouping & Deduplication]
+    C --&gt; D[Routing Rules]
+    D --&gt; E[Notifications: Email, Slack, PagerDuty, Webhooks]
+            </pre>
+<h2>4. Example Alertmanager Configuration</h2>
+<pre><code class="language-yaml">
+route:
+  receiver: 'team-slack'
+  routes:
+    - match:
+        severity: 'critical'
+      receiver: 'pagerduty'
+
+receivers:
+  - name: 'team-slack'
+    slack_configs:
+      - channel: '#alerts'
+  - name: 'pagerduty'
+    pagerduty_configs:
+      - service_key: '&lt;service-key&gt;'
+            </code></pre>
+<p><strong>Explanation:</strong> All alerts go to the Slack channel by default. Critical alerts also go to PagerDuty.</p>
+<h2>5. Why Use Alertmanager?</h2>
+<ul>
+<li>Reduce noise with grouping and silencing</li>
+<li>Route alerts to the right people automatically</li>
+<li>Integrate with incident management tools</li>
+<li>Handle complex routing without editing Prometheus rules</li>
+</ul>
+<h2>6. Next Steps for Beginners</h2>
+<ol>
+<li>Install Alertmanager alongside Prometheus</li>
+<li>Configure a basic route to your preferred channel</li>
+<li>Test grouping and silencing features</li>
+<li>Integrate into your incident management workflow</li>
+</ol>
+</div>
+</div>
+</div></section>
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

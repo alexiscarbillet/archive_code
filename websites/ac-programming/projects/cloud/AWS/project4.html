@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>URL shortener</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="URL shortener" name="description">
+<meta content="alexis carbillet, carbillet, cloud, AWS" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="URL shortener" property="og:title">
+<meta content="URL shortener" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/cloud/AWS/project4.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#cloud">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">URL shortener</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12">
+<h6>Create DynamoDB Table</h6>
+<p>Table name: UrlShortener</p>
+<p>Partition key: shortCode (string)</p>
+<h6>Lambda Function 1: Create Short URL</h6>
+<p>Name: CreateShortUrl</p>
+<pre><code>import json
+import boto3
+import string
+import random
+
+dynamodb = boto3.resource('dynamodb')
+table = dynamodb.Table('UrlShortener')
+
+def generate_short_code(length=6):
+    return ''.join(random.choices(string.ascii_letters + string.digits, k=length))
+
+def lambda_handler(event, context):
+    body = json.loads(event['body'])
+    long_url = body.get('long_url')
+
+    if not long_url:
+        return {
+            "statusCode": 400,
+            "body": json.dumps({"error": "Missing URL"})
+        }
+
+    short_code = generate_short_code()
+    table.put_item(Item={
+        "shortCode": short_code,
+        "longUrl": long_url
+    })
+
+    return {
+        "statusCode": 200,
+        "body": json.dumps({
+            "short_url": f"https://your-api-id.amazonaws.com/{short_code}"
+        })
+    }</code></pre>
+<h6>Lambda Function 2: Redirect</h6>
+<p>Name: RedirectToOriginal</p>
+<pre><code>import boto3
+
+dynamodb = boto3.resource('dynamodb')
+table = dynamodb.Table('UrlShortener')
+
+def lambda_handler(event, context):
+    short_code = event['pathParameters']['code']
+
+    response = table.get_item(Key={'shortCode': short_code})
+    if 'Item' in response:
+        long_url = response['Item']['longUrl']
+        return {
+            "statusCode": 301,
+            "headers": {
+                "Location": long_url
+            }
+        }
+    else:
+        return {
+            "statusCode": 404,
+            "body": "URL not found"
+        }</code></pre>
+<h6>Create API Gateway</h6>
+<p>POST /shorten &rarr; CreateShortUrl Lambda</p>
+<p>GET /{code} &rarr; RedirectToOriginal Lambda</p>
+<p>Don&rsquo;t forget to:</p>
+<ul>
+<li>Enable CORS on both endpoints (especially for POST)</li>
+<p>In the API Gateway console, go to your API &rarr; Resources &rarr; click on the method (POST or GET) &rarr; click Actions &rarr; select Enable CORS. Confirm the settings and click Enable CORS and replace existing CORS headers, then Deploy the API afterward.</p>
+<li>Deploy to a stage (e.g., prod)</li>
+<p>In the API Gateway console, click Actions &rarr; Deploy API &rarr; choose an existing stage or create a new one (e.g., prod) &rarr; click Deploy. This will generate the live endpoint URL you can use in your frontend.</p>
+<li>Replace your-api-id in the code with your actual API Gateway URL</li>
+</ul>
+<h6>Create Frontend (HTML Form on S3)</h6>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Shorten URL&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;form onsubmit="shortenUrl(); return false;"&gt;
+    &lt;input id="longUrl" placeholder="Paste your long URL" size="50"&gt;
+    &lt;button type="submit"&gt;Shorten&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id="result"&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    async function shortenUrl() {
+      const longUrl = document.getElementById("longUrl").value;
+      const res = await fetch("https://your-api-id.amazonaws.com/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ long_url: longUrl })
+      });
+      const data = await res.json();
+      document.getElementById("result").innerHTML = `&lt;a href="${data.short_url}" target="_blank"&gt;${data.short_url}&lt;/a&gt;`;
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Host this file in S3 (see <a href="project2.html" target="&rdquo;_blank&rdquo;">bookmark project</a> part "Build the Frontend" for a detailed explanation on how to use S3 to store a static website).</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

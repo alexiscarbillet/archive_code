@@ -1,0 +1,9 @@
+prometheus:
+  replicas: 1
+
+grafana:
+  adminUser: admin
+  adminPassword: supersecret
+
+nodeExporter:
+  tolerations: []

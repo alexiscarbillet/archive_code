@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Label propagation</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="What is label propagation? How to implement it in python?" name="description">
+<meta content="alexis carbillet, carbillet, semi-supervised machine learning, artificial intelligence, python, label propagation" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="What is label propagation?" property="og:title">
+<meta content="What is label propagation? How to implement it in python?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/SSML/lab.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Python example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#advanced">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Label propagation</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>The label propagation algorithm is a method used in machine learning for assigning labels to unlabeled data based on the labels of neighboring data points. It can be thought of as a way to "propagate" or spread labels from labeled data to unlabeled data, leveraging the underlying relationships between them.</p>
+<p>Here's a simplified explanation of the label propagation algorithm:</p>
+<p>1. Imagine you have a set of data points, some of which are labeled with specific categories or classes, while others are unlabeled.</p>
+<p>2. The algorithm starts by assigning the labeled data points their corresponding labels. These labeled data points act as "seeds" for the propagation process.</p>
+<p>3. The algorithm then iteratively propagates labels from labeled data points to unlabeled data points based on their similarity or proximity to each other. In other words, if two data points are similar or close to each other, they are likely to belong to the same class.</p>
+<p>4. During each iteration, the algorithm updates the labels of the unlabeled data points by considering the labels of their neighboring data points. The influence of each neighboring point is weighted based on their similarity to the target data point.</p>
+<p>5. The propagation process continues for several iterations until a convergence criterion is met. This criterion is usually based on the stability of the label assignments or the number of iterations.</p>
+<p>6. Once the algorithm converges, all the unlabeled data points will have been assigned labels based on the labels of their neighbors. This means that the algorithm has effectively "propagated" the labels from the labeled data to the unlabeled data.</p>
+<p>Overall, the label propagation algorithm is a semi-supervised learning technique that takes advantage of the relationships between data points to infer labels for unlabeled data. It can be particularly useful when there is limited labeled data available, as it leverages the unlabeled data to improve the label assignments.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Python Example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code>from sklearn.datasets import make_circles
+from sklearn.semi_supervised import LabelPropagation
+import matplotlib.pyplot as plt
+
+# Generate a synthetic dataset with two circles
+X, y = make_circles(n_samples=100, factor=0.5, noise=0.05)
+y[40:60] = -1  # Set some labels as unknown (-1)
+
+# Create an instance of the label propagation algorithm
+label_propagation = LabelPropagation(kernel='knn', n_neighbors=5)
+
+# Fit the model with the labeled and unlabeled data
+label_propagation.fit(X, y)
+
+# Predict labels for all data points
+predicted_labels = label_propagation.predict(X)
+
+# Plot the results
+plt.scatter(X[:, 0], X[:, 1], c=predicted_labels)
+plt.title("Label Propagation")
+plt.show()</code></pre>
+<p>Results:</p>
+<img src="../../../img/ai/lab.png">
+<p>In this example, we first generate a synthetic dataset with two concentric circles using the make_circles function from scikit-learn. We assign some labels as unknown by setting them to -1.</p>
+<p>Then, we create an instance of the LabelPropagation algorithm, specifying the kernel type ('knn') and the number of nearest neighbors to consider (n_neighbors=5).</p>
+<p>Next, we fit the model with the labeled and unlabeled data using the fit method.</p>
+<p>After fitting, we use the predict method to obtain predicted labels for all data points.</p>
+<p>Finally, we plot the data points with their predicted labels using matplotlib.</p>
+<p>Keep in mind that this is a simplified example, and in practice, you might need to preprocess your data and fine-tune the algorithm's parameters according to your specific problem.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

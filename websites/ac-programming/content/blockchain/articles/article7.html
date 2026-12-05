@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Building a CLI Explorer for Your Own Blockchain</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Building a CLI Explorer for Your Own Blockchain" name="description">
+<meta content="alexis carbillet, carbillet, blockchain, go" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Alexis Carbillet" property="og:title">
+<meta content="Building a CLI Explorer for Your Own Blockchain" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/blockchain/articles/article7.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#go">Go Example</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#cyber">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Building a CLI Explorer for Your Own Blockchain</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>You&rsquo;ve built a blockchain. It stores blocks, links them with hashes, and maybe even holds transactions or logs. But how do you interact with it easily?</p>
+<p>Let&rsquo;s fix that by building a CLI explorer &mdash; a command-line tool to inspect your blockchain data like a mini version of Etherscan or Blockstream Explorer.</p>
+<p>In this article, we&rsquo;ll:</p>
+<ul>
+<li>Design a simple blockchain model in Go</li>
+<li>Create a CLI tool to explore it</li>
+<li>Add commands like list, block and verify</li>
+</ul>
+<p>You will find the code for the CLI in the next section.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== GO SECTION ============================ -->
+<section class="bg-light" id="go">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Go example</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<pre><code>package main
+
+import (
+  "crypto/sha256"
+  "encoding/hex"
+  "flag"
+  "fmt"
+  "time"
+)
+
+// Block represents a single block in the blockchain
+type Block struct {
+  Index     int
+  Timestamp string
+  Data      string
+  PrevHash  string
+  Hash      string
+}
+
+// Blockchain is a slice of blocks
+type Blockchain struct {
+  Blocks []Block
+}
+
+// calculateHash creates a SHA-256 hash of a block's contents
+func calculateHash(block Block) string {
+  record := fmt.Sprintf("%d%s%s%s", block.Index, block.Timestamp, block.Data, block.PrevHash)
+  hash := sha256.Sum256([]byte(record))
+  return hex.EncodeToString(hash[:])
+}
+
+// generateGenesisBlock creates the first block in the chain
+func generateGenesisBlock() Block {
+  block := Block{
+    Index:     0,
+    Timestamp: time.Now().Format(time.RFC3339),
+    Data:      "Genesis Block",
+    PrevHash:  "",
+  }
+  block.Hash = calculateHash(block)
+  return block
+}
+
+// generateBlock creates a new block from the previous one
+func generateBlock(prevBlock Block, data string) Block {
+  newBlock := Block{
+    Index:     prevBlock.Index + 1,
+    Timestamp: time.Now().Format(time.RFC3339),
+    Data:      data,
+    PrevHash:  prevBlock.Hash,
+  }
+  newBlock.Hash = calculateHash(newBlock)
+  return newBlock
+}
+
+// verifyBlockchain checks that the blockchain is valid
+func verifyBlockchain(chain []Block) bool {
+  for i := 1; i &lt; len(chain); i++ {
+    if chain[i].PrevHash != chain[i-1].Hash {
+      return false
+    }
+    if chain[i].Hash != calculateHash(chain[i]) {
+      return false
+    }
+  }
+  return true
+}
+
+func main() {
+  // CLI flags
+  list := flag.Bool("list", false, "List all blocks")
+  blockIndex := flag.Int("block", -1, "Show a block by index")
+  verify := flag.Bool("verify", false, "Verify the integrity of the blockchain")
+
+  flag.Parse()
+
+  // Simulate a blockchain with 3 blocks
+  chain := Blockchain{Blocks: []Block{generateGenesisBlock()}}
+  chain.Blocks = append(chain.Blocks, generateBlock(chain.Blocks[len(chain.Blocks)-1], "Alice pays Bob 5 BTC"))
+  chain.Blocks = append(chain.Blocks, generateBlock(chain.Blocks[len(chain.Blocks)-1], "Bob pays Carol 2 BTC"))
+
+  // CLI logic
+  if *list {
+    fmt.Println("Blockchain:")
+    for _, b := range chain.Blocks {
+      fmt.Printf("Index: %d | Data: %s | Hash: %.10s...\n", b.Index, b.Data, b.Hash)
+    }
+  } else if *blockIndex &gt;= 0 && *blockIndex &lt; len(chain.Blocks) {
+    b := chain.Blocks[*blockIndex]
+    fmt.Printf("Block %d\n", b.Index)
+    fmt.Printf("Timestamp: %s\nData: %s\nHash: %s\nPrevHash: %s\n", b.Timestamp, b.Data, b.Hash, b.PrevHash)
+  } else if *verify {
+    if verifyBlockchain(chain.Blocks) {
+      fmt.Println("✅ Blockchain is valid.")
+    } else {
+      fmt.Println("❌ Blockchain is INVALID.")
+    }
+  } else {
+    fmt.Println("Usage:")
+    fmt.Println("  -list            List all blocks")
+    fmt.Println("  -block <index>   Show details of a block")
+    fmt.Println("  -verify          Check chain integrity")
+  }
+}</index></code></pre>
+<p>Example of usage:</p>
+<pre><code>$ go run explorer.go -list
+Blockchain:
+Index: 0 | Data: Genesis Block | Hash: 1a2b3c4d...
+Index: 1 | Data: Alice pays Bob 5 BTC | Hash: 2b3c4d5e...
+Index: 2 | Data: Bob pays Carol 2 BTC | Hash: 3c4d5e6f...
+
+$ go run explorer.go -block 1
+Block 1
+Timestamp: 2025-04-14T17:00:00Z
+Data: Alice pays Bob 5 BTC
+Hash: ...
+PrevHash: ...
+
+$ go run explorer.go -verify
+✅ Blockchain is valid.</code></pre>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

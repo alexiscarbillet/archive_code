@@ -1,0 +1,134 @@
+/* General overrides for all pages */
+body, html {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important; /* Ensure text is readable */
+  }
+  
+  header, footer, nav, aside, section, article {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important; /* Ensure text is readable */
+  }
+  
+  input, textarea, select, button {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important; /* Ensure text is readable */
+    border: 1px solid black !important; /* Optional: Enhance visibility */
+  }
+  
+  a {
+    color: blue !important; /* Adjust as needed */
+  }
+  
+  table {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  th, td {
+    border: 1px solid black !important; /* Optional: Enhance visibility */
+  }
+
+  
+  div {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important; /* Ensure text is readable */
+  }
+  
+  /* Google homepage specific overrides */
+  #searchform, .sfbg, .sfbgg {
+    background-color: #FF69B4 !important; /* Darker pink */
+  }
+  
+  #main, .ctr-p, .M6hT6 {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  /* Google search results specific overrides */
+  #rcnt, .srg, .g, .tF2Cxc {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  #tads, .commercial-unit-desktop-top, .commercial-unit-mobile-top {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  cite, .iUh30, .apx8Vc, .B6fmyf {
+    color: black !important;
+  }
+  
+  .g .rc .r a, .g .r a {
+    color: blue !important; /* Adjust link color if needed */
+  }
+  
+  .g .rc .r a:hover, .g .r a:hover {
+    color: darkblue !important; /* Adjust hover link color if needed */
+  }
+  
+  .g .rc .s, .g .s {
+    color: black !important;
+  }
+  
+  .bkWMgd, .g-blk, .g-blk .kp-blk, .mnr-c, .s6JM6d {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  .kp-blk, .kp-wholepage, .kp-hc {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  .kno-ecr-pt, .kno-ecr-pt a {
+    color: black !important;
+  }
+  
+  .kno-fb-ctx {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  .isv-r, .isv-r img {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  #foot, .mSAqxd {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  /* Specific section override */
+  section#pe {
+    background-color: #FF69B4 !important; /* Darker pink */
+  }
+  
+  /* Buttons and icons */
+  button, input[type="button"], input[type="submit"], input[type="reset"] {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+    border: 1px solid black !important; /* Optional: Enhance visibility */
+  }
+  
+  button:hover, input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover {
+    background-color: #FF1493 !important; /* Even darker pink for hover effect */
+  }
+  
+  svg, img, .icon, .btn-icon {
+    background-color: #FF69B4 !important; /* Darker pink */
+  }
+  
+  /* Google top bar specific overrides */
+  .gb_Dd, .gb_gb, .gb_rd, .gb_Kd, .gb_K, .gb_4f, .gb_Uf, .gb_J, .gb_I, .gb_Vd, .gb_8c, .gb_k, .gb_x, .gb_f, .gb_d, .gb_h, .gb_Ea, .gb_wd, .gb_nd, .gb_i, .gb_ne, .gb_Md {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  
+  /* New elements specified */
+  [data-st-tgt="appbar"], .CcAdNb, .BKRPef, .dURPMd, #wob_d, #appbar, .UQt4rd, .VQF4g, .xKf9F, .KFFQ0c {
+    background-color: #FF69B4 !important; /* Darker pink */
+    color: black !important;
+  }
+  

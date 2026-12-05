@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Recommendation system's mectrics</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Which metrics use for recommendation systems?" name="description">
+<meta content="alexis carbillet, carbillet, python, recommendation system, metric" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Which metrics use for recommendation systems?" property="og:title">
+<meta content="Which metrics use for recommendation systems?" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/content/Reco/Key/metric.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#python">Examples</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#rs">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<header class="masthead">
+<div class="container">
+</div>
+</header>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Gaussian Mixture</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>In the intricate world of recommendation systems, understanding the relationships between users and items lies at the heart of their effectiveness. This is where similarity and distance metrics come into play. These metrics provide the mathematical foundation for measuring the likeness or dissimilarity between different entities, enabling recommendation systems to make informed suggestions. Let's delve into the fascinating realm of similarity and distance metrics and see how they influence the magic of recommendations.</p>
+<p>Cosine similarity is a foundational metric used extensively in recommendation systems. Imagine representing users and items as vectors in a high-dimensional space, where each dimension corresponds to a certain characteristic or feature. Cosine similarity calculates the cosine of the angle between these vectors, indicating how closely aligned they are. A higher cosine similarity signifies greater similarity between two vectors.</p>
+<p>This metric is particularly suited for text-based recommendations and collaborative filtering. It excels in capturing semantic relationships, making it a popular choice when dealing with textual data or items with complex feature spaces.</p>
+<p>The Pearson correlation coefficient measures the linear relationship between two variables. In recommendation systems, it is often employed to determine how users' preferences correlate with each other. A positive correlation suggests similar tastes, while a negative correlation implies divergent preferences.</p>
+<p>While powerful, the Pearson correlation coefficient assumes that the data follows a linear pattern, which might not always be the case. Additionally, it doesn't handle scenarios where users rate items on different scales effectively.</p>
+<p>Euclidean distance, the straight-line distance between two points in a Euclidean space, is a fundamental metric for assessing similarity. In recommendation systems, it quantifies how "close" or "far" users and items are in the feature space. However, Euclidean distance is sensitive to the magnitude of the vectors, which can lead to inaccuracies when dealing with items that have varying scales.</p>
+<p>Jaccard similarity is a valuable tool for recommendation systems dealing with binary or categorical data. It calculates the size of the intersection divided by the size of the union of two sets. This metric is particularly useful when comparing user profiles or item attributes that can be represented as sets of characteristics.</p>
+<p>Manhattan distance, also known as the L1 distance, calculates the sum of absolute differences between corresponding dimensions of two vectors. It's a versatile metric used when features have different units of measurement or when the distribution of data is not well-suited to Euclidean distance.</p>
+<p>Recommendation systems often deal with sparse data, where users have interacted with only a fraction of the available items. In such cases, handling zero values and ensuring meaningful similarity calculations become crucial. Techniques like mean-centering and regularization help mitigate the impact of sparse data on similarity metrics.</p>
+<p>Selecting the most appropriate similarity or distance metric depends on the nature of your data, the characteristics of your users and items, and the goals of your recommendation system. Experimentation and domain knowledge play a vital role in identifying the metric that resonates best with your specific scenario.</p>
+<p>In conclusion, similarity and distance metrics provide the mathematical foundation upon which recommendation systems build their insightful suggestions. By quantifying the relationships between users and items, these metrics empower recommendation algorithms to unveil hidden patterns and enhance user experiences.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ======================== PYTHON SECTION ============================ -->
+<section class="bg-light" id="python">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Examples</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Here's an example in Python that demonstrates how to calculate cosine similarity using the numpy library:</p>
+<pre><code>import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Sample user-item matrix (rows represent users, columns represent items)
+user_item_matrix = np.array([
+    [5, 4, 0, 0, 1],
+    [0, 3, 4, 0, 2],
+    [2, 0, 1, 5, 0],
+    [0, 0, 5, 2, 3]
+])
+
+# Calculate cosine similarity using numpy and sklearn
+cosine_sim_matrix = cosine_similarity(user_item_matrix)
+
+# Display the cosine similarity matrix
+print("Cosine Similarity Matrix:")
+print(cosine_sim_matrix)</code></pre>
+<p>Results:</p>
+<pre><code>Cosine Similarity Matrix:
+[[1.         0.40114778 0.28171808 0.07509393]
+ [0.40114778 1.         0.1356127  0.7832178 ]
+ [0.28171808 0.1356127  1.         0.44426166]
+ [0.07509393 0.7832178  0.44426166 1.        ]]</code></pre>
+<p>In this example, we start by importing the necessary libraries (numpy for numerical operations and cosine_similarity from sklearn for calculating cosine similarity). We create a sample user-item matrix where rows represent users and columns represent items, with each cell containing the user's rating for the corresponding item.</p>
+<p>We then use cosine_similarity to calculate the cosine similarity between users based on their ratings for items. The resulting cosine_sim_matrix is a square matrix where each cell (i, j) represents the cosine similarity between user i and user j.</p>
+<p>Remember that this example uses a simple user-item matrix for demonstration purposes. In real-world scenarios, you might be working with larger and more complex datasets, and you would likely preprocess the data and handle missing values appropriately before calculating similarity metrics.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>

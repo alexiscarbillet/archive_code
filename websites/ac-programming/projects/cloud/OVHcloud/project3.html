@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Load Test a Web App on Kubernetes with K6 + Grafana</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="Load Test a Web App on Kubernetes with K6 + Grafana" name="description">
+<meta content="alexis carbillet, carbillet, cloud, OVHcloud, Kubernetes, K6, Grafana" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<meta content="Load Test a Web App on Kubernetes with K6 + Grafana" property="og:title">
+<meta content="Load Test a Web App on Kubernetes with K6 + Grafana" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/cloud/OVHcloud/project3.html" property="og:url">
+<meta content="website" property="og:type">
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<link href="../../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<link href="../../../css/structure.css" rel="stylesheet">
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item"><a class="nav-link js-scroll-trigger" href="#article">Article</a></li>
+<li class="nav-item"><a class="nav-link js-scroll-trigger" href="#contact">Contact</a></li>
+<li class="nav-item"><a class="nav-link js-scroll-trigger" href="../../../index.html#cloud">Main</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<header class="masthead"><div class="container"></div></header>
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-12 text-center">
+<h2 class="section-heading text-uppercase">Load Test a Web App on Kubernetes with K6 + Grafana</h2>
+</div>
+<div class="col-12">
+<h6>What You'll Learn</h6>
+<ul>
+<li>Deploy a demo web app on OVHcloud Kubernetes</li>
+<li>Write and run a K6 load test as a Kubernetes Job</li>
+<li>Use Prometheus and Grafana to monitor performance</li>
+</ul>
+<h6>Prerequisites</h6>
+<ul>
+<li>Kubernetes cluster on OVHcloud (or local)</li>
+<li>kubectl configured</li>
+<li>Basic knowledge of Docker and Kubernetes</li>
+<li>Helm installed</li>
+</ul>
+<h6>What is K6?</h6>
+<p>
+<b>K6</b> is an open-source load testing tool created by Grafana Labs.  
+            It is built for developers, SREs, and DevOps engineers who need a modern, 
+            scriptable, and highly scalable performance testing solution.
+        </p>
+<p>Key features of K6:</p>
+<ul>
+<li><b>JavaScript-based scripting</b> &mdash; write tests easily using a familiar language</li>
+<li><b>High load generation</b> &mdash; implemented in Go for performance</li>
+<li><b>Cloud-native</b> &mdash; lightweight, easy to containerize, perfect for Kubernetes</li>
+<li><b>Metrics-friendly</b> &mdash; integrates naturally with Grafana & Prometheus</li>
+<li><b>Scenario-based load patterns</b> (ramp-up, spike, soak testing)</li>
+</ul>
+<p>
+            K6 makes it simple to validate the reliability, scalability, and responsiveness 
+            of your Kubernetes applications under real traffic conditions.
+        </p>
+<h6>Deploy a Simple Web App</h6>
+<p>Let&rsquo;s use a basic Flask app as the target:</p>
+<pre><code># flask-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: flask-app
+spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: flask
+    template:
+      metadata:
+        labels:
+          app: flask
+      spec:
+        containers:
+        - name: flask
+          image: yourusername/ovhcloud-k8s-demo:latest
+          ports:
+          - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+    name: flask-service
+spec:
+    selector:
+      app: flask
+    ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+    type: LoadBalancer</code></pre>
+<pre><code>kubectl apply -f flask-deployment.yaml
+kubectl get svc flask-service</code></pre>
+<p>Copy the external IP once it&rsquo;s available.</p>
+<h6>Write the K6 Load Test Script</h6>
+<p>Create a file named test.js:</p>
+<pre><code>import http from 'k6/http';
+import { sleep, check } from 'k6';
+
+export const options = {
+    stages: [
+        { duration: '30s', target: 10 },
+        { duration: '1m', target: 50 },
+        { duration: '30s', target: 0 },
+    ],
+};
+
+export default function () {
+    const res = http.get('http://flask-service.default.svc.cluster.local');
+    check(res, { 'status was 200': (r) =&gt; r.status === 200 });
+    sleep(1);
+}</code></pre>
+<h6>Run K6 in Kubernetes as a Job</h6>
+<p>Create a Dockerfile to include the test:</p>
+<pre><code>FROM grafana/k6:latest
+COPY test.js .
+ENTRYPOINT ["k6", "run", "test.js"]</code></pre>
+<p>Build and push:</p>
+<pre><code>docker build -t yourusername/k6-loadtest .
+docker push yourusername/k6-loadtest</code></pre>
+<p>Create a Kubernetes Job:</p>
+<pre><code># k6-job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+    name: k6-loadtest
+spec:
+    template:
+      spec:
+        containers:
+        - name: k6
+          image: yourusername/k6-loadtest
+        restartPolicy: Never
+    backoffLimit: 4</code></pre>
+<pre><code>kubectl apply -f k6-job.yaml
+kubectl logs job/k6-loadtest</code></pre>
+<h6>Optional: Monitor with Grafana + Prometheus + K6 Operator</h6>
+<p>Install monitoring stack:</p>
+<pre><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+
+helm install prom prometheus-community/kube-prometheus-stack</code></pre>
+<p>Access Grafana:</p>
+<pre><code>kubectl port-forward svc/prom-grafana 3000:80
+# open http://localhost:3000 (default: admin/prom-operator)</code></pre>
+</div>
+</div>
+</div>
+</section>
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-6 text-center"></div>
+<div class="col-1"></div>
+<div class="col-2">
+<a href="../../../index.html"><span class="copyright">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="../../../js/structure.js"></script>
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<script>
+$(function () {
+  $('[data-bs-toggle="tooltip"]').tooltip();
+})
+</script>
+</body>
+</html>

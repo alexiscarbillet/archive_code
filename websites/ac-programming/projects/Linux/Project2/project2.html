@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9364684337389377"></script>
+<meta charset="utf-8">
+<title>Personal wiki</title>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta content="How to host your personnal wiki" name="description">
+<meta content="alexis carbillet, carbillet, Linux" name="keywords">
+<meta content="Alexis Carbillet " name="author">
+<!-- Control appearance when share by social media -->
+<meta content="Personal wiki" property="og:title">
+<meta content="How to host your personnal wiki" property="og:description">
+<meta content="https://coding.alexis-carbillet.com/projects/Linux/Project2/project2.html" property="og:url">
+<meta content="website" property="og:type">
+<!-- Bootstrap core CSS -->
+<link href="../../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icon -->
+<link href="../../../img/logo/logo.png" rel="shortcut icon">
+<!-- Custom fonts for this template -->
+<link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
+<!-- Custom styles for this template -->
+<link href="../../../css/structure.css" rel="stylesheet">
+<!-- Choice of languages -->
+<link href="https://coding.alexis-carbillet.com/" hreflang="x-default" rel="alternate">
+</head>
+<body id="page-top">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white" id="mainNav">
+<div class="container">
+<img alt="logo website" src="../../../img/logo/logo.png" style="margin-right: 2%;" width="5%">
+<button aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-bs-target="#navbarResponsive" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarResponsive">
+<ul class="navbar-nav text-uppercase ml-auto">
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#article">Article</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link js-scroll-trigger" href="../../../index.html#sys">Main</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- ======================== ARTICLE SECTION ============================ -->
+<section id="article">
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
+<h2 class="section-heading text-uppercase">Personal wiki</h2>
+</div>
+<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-left">
+<p>Hosting a personal wiki on your Linux system can be a great way to keep your notes, documentation, and ideas organized. Here is a step-by-step guide to setting up a personal wiki using MediaWiki:</p>
+<h5>Step 1: Install Apache, MySQL, and PHP (LAMP Stack)</h5>
+<p>First, you need to install the LAMP stack (Linux, Apache, MySQL, PHP). Open a terminal and run the following commands:</p>
+<pre><code>sudo apt update
+sudo apt install apache2 mysql-server php libapache2-mod-php php-mysql php-intl php-xml php-mbstring php-gd php-cli php-zip wget -y</code></pre>
+<h5>Step 2: Secure MySQL</h5>
+<p>Secure your MySQL installation:</p>
+<pre><code>sudo mysql_secure_installation</code></pre>
+<p>Follow the prompts to set a root password and remove anonymous users, disallow root login remotely, and remove the test database.</p>
+<h5>Step 3: Create a MySQL Database and User for MediaWiki</h5>
+<p>Log in to MySQL and create a database and user:</p>
+<pre><code>sudo mysql -u root -p</code></pre>
+<p>Then enter the following commands in the MySQL prompt:</p>
+<pre><code>CREATE DATABASE mediawiki;
+CREATE USER 'wikiuser'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON mediawiki.* TO 'wikiuser'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;</code></pre>
+<p>Replace password with a strong password.</p>
+<h5>Step 4: Download and Install MediaWiki</h5>
+<p>Download the latest version of MediaWiki:</p>
+<pre><code>cd /var/www/html
+sudo wget https://releases.wikimedia.org/mediawiki/1.39/mediawiki-1.39.0.tar.gz
+sudo tar -xvzf mediawiki-1.39.0.tar.gz
+sudo mv mediawiki-1.39.0 mediawiki
+sudo chown -R www-data:www-data /var/www/html/mediawiki</code></pre>
+<h5>Step 5: Configure Apache for MediaWiki</h5>
+<p>Create a new Apache configuration file for MediaWiki:</p>
+<pre><code>sudo vim /etc/apache2/sites-available/mediawiki.conf</code></pre>
+<p>Add the following configuration:</p>
+<pre><code>&lt;VirtualHost *:80&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/html/mediawiki
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+    &lt;Directory /var/www/html/mediawiki/&gt;
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</code></pre>
+<p>Enable the new site and the rewrite module, then restart Apache:</p>
+<pre><code>sudo a2ensite mediawiki.conf
+sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+<h5>Step 6: Complete MediaWiki Setup via Web Browser</h5>
+<p>Open a web browser and navigate to http://your_server_ip/mediawiki. Follow the on-screen instructions to complete the setup:</p>
+<ul>
+<li>Choose your language and click Continue.</li>
+<li>Ensure that the environment checks pass and click Continue.</li>
+<li>Enter the database details:</li>
+<ul>
+<li>Database type: MySQL</li>
+<li>Database name: mediawiki</li>
+<li>Database username: wikiuser</li>
+<li>Database password: the password you set earlier</li>
+</ul>
+<li>Enter your wiki name and set up the admin account.</li>
+<li>Follow the remaining steps and download the LocalSettings.php file when prompted.</li>
+<li>Upload the LocalSettings.php file to the /var/www/html/mediawiki directory:</li>
+<pre><code>sudo mv ~/Downloads/LocalSettings.php /var/www/html/mediawiki/
+sudo chown www-data:www-data /var/www/html/mediawiki/LocalSettings.php</code></pre>
+</ul>
+<h5>Step 7: Access Your Wiki</h5>
+<p>You can now access your personal wiki at http://your_server_ip/mediawiki. Log in with the admin account you created and start adding content.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================= -->
+<!-- ========================== CONTACT SECTION ============================== -->
+<iframe frameborder="0" id="contact" scrolling="no" src="../../../contact.html" style="border: none; width: 100%; height: 140vh; max-height: 800px;"></iframe>
+<!-- ======================================================================= -->
+<!-- ======================= FOOTER SECTION ================================ -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-3 col-md-3 col-sm-3 col-lg-3">
+<iframe frameborder="0" src="../../../copyright.html" style="padding: 0%; max-height: 25px;"></iframe>
+</div>
+<div class="col-xs-6 col-md-6 col-sm-6 col-lg-6 text-center">
+</div>
+<div class="col-xs-1 col-md-1 col-sm-1 col-lg-1"></div>
+<div class="col-xs-2 col-md-2 col-sm-2 col-lg-2">
+<a href="../../../index.html"><span class="copyright" style="margin-right: 2%;">Blog</span></a>
+</div>
+</div>
+<div id="particles-js" style="height:50px;"></div>
+</div>
+</footer>
+<!-- ======================================================================= -->
+<!-- ======================== JAVASCRIPT SECTION =========================== -->
+<!-- Bootstrap core JavaScript -->
+<script src="../../../vendor/jquery/jquery.min.js"></script>
+<script src="../../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Plugin JavaScript -->
+<script src="../../../vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- Custom scripts for this template -->
+<script src="../../../js/structure.js"></script>
+<!-- Particles part -->
+<script src="../../../js/particles.js"></script>
+<script src="../../../js/app.js"></script>
+<!-- Activate the bootstrap tooltip, must be after jQuery load -->
+<script>
+    $(function () {
+      $('[data-bs-toggle="tooltip"]').tooltip();
+    })
+    </script>
+<!-- ======================================================================= -->
+</body>
+</html>
